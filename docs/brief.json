@@ -1,31 +1,30 @@
 {
-  "generated_at": "2026-11-23T05:31:28.531039+00:00",
+  "generated_at": "2026-11-23T06:00:07.748406+00:00",
   "briefs": {
     "0.5": {
-      "en": "<p>No events in this time window.</p>",
-      "he": "<p>אין אירועים בחלון הזמן הזה.</p>",
-      "count": 0
+      "en": "<p>Brief generation failed for 30 minutes window.</p>",
+      "he": "<p>יצירת תקציר נכשלה עבור חלון של 30 minutes.</p>",
+      "count": 2
     },
     "2": {
       "en": "<p>Brief generation failed for 2 hours window.</p>",
       "he": "<p>יצירת תקציר נכשלה עבור חלון של 2 hours.</p>",
-      "count": 3
+      "count": 4
     },
     "6": {
-      "en": "<h3>Situation Report — last 6 hours</h3><ul><li><b>Tankers set ablaze in the Strait of Hormuz.</b> IRGC warns of a threat of unrest.</li><li><strong>Northern border / Lebanon</strong>: Israeli forces continue house demolitions in southern Lebanon. Lebanese PM publicly condemns an IDF spokeswoman’s visit to a south-Lebanon school as a violation of children’s rights.</li><li><strong>IDF readiness</strong>: Israeli media report the IDF is preparing for a scenario of a multi-front attack similar to 7 October.</li><li><strong>US–Iran posture</strong>: US President Trump says he will wait at least a week before any possible strike on Iran. He also asserts Iran is using missiles and drones more often for strikes.</li><li><strong>Economy / markets</strong>: Oil prices fell amid an equity selloff; Iran war attacks limited the drop. The shekel is the world’s third-worst performer amid Israel’s political paralysis.</li><li><b>Threat trend:</b> Elevated — recent maritime attacks plus intelligence reporting of multi-front preparation indicate increased short-term risk.</li><li>🟢 Good News: Fidan says the world economy hinges on an Iran peace deal, signaling diplomatic incentives for de-escalation.</li></ul>",
-      "he": "<h3 dir=\"rtl\">דוח מצב — שש השעות האחרונות</h3><ul dir=\"rtl\"><li><b>מכליות הוצתו במצרי הורמוז.</b> משמרות המהפכה מזהירים מפני איום של בעיות ושיבושים.</li><li><strong>גבול הצפוני / לבנון</strong>: כוחות ישראליים ממשיכים בהריסת בתים בדרום לבנון. ראש ממשלת לבנון מותח ביקורת על ביקור של דוברת צה\"ל בבית ספר בדרום לבנון, וקרא לכך הפרה של זכויות ילדים.</li><li><strong>מוכנות צה\"ל</strong>: דיווחי תקשורת ישראלית: צה\"ל נערך לתרחיש של מתקפה רב-חזיתית בדומה ל־7 באוקטובר.</li><li><strong>עמדה ארה\"ב–איראן</strong>: הנשיא טראמפ מצהיר שיעכב לפחות שבוע לפני תקיפה אפשרית באיראן. טראמפ גם טוען שאיראן משתמשת בתדירות גבוהה יותר בטילים וברחפנים לביצוע תקיפות.</li><li><strong>כלכלה/שווקים</strong>: מחירי הנפט ירדו בעקבות מכירות בשוקי המניות; התקיפות הקשורות למלחמה באיראן הגבילו את הירידה. השקל הוא המרוויח השלילי השלישי בעולם תחת מגמת שיתוק פוליטי בישראל.</li><li><b>מגמת איום:</b> מוגברת — התקפות ימיות אחרונות לצד דיווחי מוכנות לתרחיש רב-חזיתתי מצביעות על סיכון מוגדל בטווח הקצר.</li><li>🟢 חדשות טובות: פיּדן טוען שכלכלת העולם תלויה בהסדר שלום עם איראן — אות לכך שיש גם תמריצים דיפלומטיים להורדת מתחים.</li></ul>",
-      "count": 12,
-      "window": "6 hours"
+      "en": "<p>Brief generation failed for 6 hours window.</p>",
+      "he": "<p>יצירת תקציר נכשלה עבור חלון של 6 hours.</p>",
+      "count": 12
     },
     "24": {
       "en": "<p>Brief generation failed for 24 hours window.</p>",
       "he": "<p>יצירת תקציר נכשלה עבור חלון של 24 hours.</p>",
-      "count": 99
+      "count": 100
     },
     "48": {
       "en": "<p>Brief generation failed for 48 hours window.</p>",
       "he": "<p>יצירת תקציר נכשלה עבור חלון של 48 hours.</p>",
-      "count": 245
+      "count": 246
     }
   }
 }
