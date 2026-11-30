@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-04-15",
-      "time": "14:45:38",
-      "ts": 1776253538,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d7\u05e6\u05d5\u05e8 \u05d4\u05d2\u05dc\u05d9\u05dc\u05d9\u05ea",
-      "desc": "Rocket barrage \u2014 The sirens are in northern Galilee near the Lebanon border, and recent OSINT explicitly reports Hezbollah firing over 40 rockets at northern Israel.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.96,
-      "live": true
-    },
-    {
-      "date": "2026-04-15",
       "time": "16:45:04",
       "ts": 1776260704,
       "lat": 32.794,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.52,
       "live": true
+    },
+    {
+      "date": "2026-11-30",
+      "time": "20:23:22",
+      "ts": 1796059402,
+      "lat": 32.085,
+      "lon": 34.781,
+      "type": "missile",
+      "actor": "IRGC",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Ballistic missile \u2014 The only active siren area is a local southern/West Bank location, but the recent OSINT mentions renewed missile launches from Iran, making an Iranian ballistic event possible thou",
+      "severity": "high",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "ballistic_missile",
+      "confidence": 0.33,
+      "live": true
     }
   ],
-  "updated": 1778442372
+  "updated": 1796059402
 }
