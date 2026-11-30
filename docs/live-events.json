@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-04-24",
-      "time": "14:19:38",
-      "ts": 1777029578,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d6\u05e8\u05e2\u05d9\u05ea",
-      "desc": "Rocket barrage \u2014 Active siren in Zra'it is a northern border area and recent OSINT references Hezbollah in south Lebanon, making a Lebanon-origin rocket the most likely threat.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.92,
-      "live": true
-    },
-    {
-      "date": "2026-04-24",
       "time": "14:25:02",
       "ts": 1777029902,
       "lat": 32.794,
@@ -359,7 +341,25 @@
       "weapon_type": "ballistic_missile",
       "confidence": 0.78,
       "live": true
+    },
+    {
+      "date": "2026-11-30",
+      "time": "20:37:25",
+      "ts": 1796060245,
+      "lat": 31.768,
+      "lon": 35.214,
+      "type": "missile",
+      "actor": "IRGC",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Ballistic missile (unknown) \u2014 Although the active siren area is localized, the recent OSINT explicitly reports renewed missile launches from Iran, which is a higher-confidence source than the siren ge",
+      "severity": "critical",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "ballistic_missile",
+      "confidence": 0.92,
+      "live": true
     }
   ],
-  "updated": 1796060112
+  "updated": 1796060245
 }
