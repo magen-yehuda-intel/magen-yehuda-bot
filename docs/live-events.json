@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-04-23",
-      "time": "23:19:21",
-      "ts": 1776975561,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05e9\u05ea\u05d5\u05dc\u05d4",
-      "desc": "Rocket barrage \u2014 Active siren in \u05e9\u05ea\u05d5\u05dc\u05d4 is a northern border alert and recent OSINT references Israel-Lebanon tensions, making a Lebanon-origin rocket the most likely threat.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.83,
-      "live": true
-    },
-    {
       "date": "2026-04-24",
       "time": "14:19:38",
       "ts": 1777029578,
@@ -359,7 +341,25 @@
       "weapon_type": "ballistic_missile",
       "confidence": 0.78,
       "live": true
+    },
+    {
+      "date": "2026-11-30",
+      "time": "20:35:12",
+      "ts": 1796060112,
+      "lat": 32.085,
+      "lon": 34.781,
+      "type": "missile",
+      "actor": "IRGC",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Ballistic missile (unknown) \u2014 Tequma sirens in the center with recent OSINT reporting renewed missile launches from Iran strongly indicate a long-range Iranian strike rather than a local attack.",
+      "severity": "critical",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "ballistic_missile",
+      "confidence": 0.78,
+      "live": true
     }
   ],
-  "updated": 1796059989
+  "updated": 1796060112
 }
