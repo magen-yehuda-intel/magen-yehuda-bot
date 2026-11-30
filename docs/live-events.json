@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-04-29",
-      "time": "19:33:24",
-      "ts": 1777480404,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d6\u05e8\u05e2\u05d9\u05ea",
-      "desc": "Rocket barrage \u2014 Zar'it is a northern border locality and recent OSINT references IDF action against Hezbollah infrastructure in southern Lebanon, making a Lebanon-origin rocket attack most likely.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.82,
-      "live": true
-    },
-    {
       "date": "2026-05-01",
       "time": "23:48:52",
       "ts": 1777668532,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.31,
       "live": true
+    },
+    {
+      "date": "2026-11-30",
+      "time": "23:22:14",
+      "ts": 1796070134,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Siren in Tekoa indicates a central/west bank area and the only recent OSINT is a Hamas political statement with no launch claim, so the most likely threat is a sporadic rocket from Ga",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.32,
+      "live": true
     }
   ],
-  "updated": 1796069820
+  "updated": 1796070134
 }
