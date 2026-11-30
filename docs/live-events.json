@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-05-01",
-      "time": "23:48:52",
-      "ts": 1777668532,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d1\u05d9\u05ea \u05d4\u05dc\u05dc",
-      "desc": "UAV/Drone attack (FPV strike drone) \u2014 Sirens are concentrated in northern border and Golan communities, and recent OSINT explicitly shows Hezbollah using an FPV strike drone from the Lebanon front.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "uav_drone",
-      "confidence": 0.92,
-      "live": true
-    },
-    {
       "date": "2026-05-03",
       "time": "10:00:25",
       "ts": 1777791625,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.32,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "00:03:42",
+      "ts": 1796072622,
+      "lat": 32.085,
+      "lon": 34.781,
+      "type": "missile",
+      "actor": "IRGC",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "UAV/Drone attack \u2014 A single center/south Jerusalem-area siren is less typical for Gaza and the OSINT indicates an ongoing Iranian UAV/missile launch campaign, making a long-range Iranian strike the mo",
+      "severity": "critical",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "uav_drone",
+      "confidence": 0.72,
+      "live": true
     }
   ],
-  "updated": 1796070134
+  "updated": 1796072622
 }
