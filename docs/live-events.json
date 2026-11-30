@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-04-28",
-      "time": "23:32:42",
-      "ts": 1777408362,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05d7\u05e0\u05d9\u05ea\u05d4",
-      "desc": "UAV/Drone attack \u2014 Sirens in Hanita and Shlomi are in the northern border area and the IDF reported a suspicious aerial target in northern Israel, indicating a likely Lebanon-origin aerial threat.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "uav_drone",
-      "confidence": 0.7,
-      "live": true
-    },
-    {
       "date": "2026-04-29",
       "time": "10:51:18",
       "ts": 1777449078,
@@ -359,7 +341,25 @@
       "weapon_type": "ballistic_missile",
       "confidence": 0.32,
       "live": true
+    },
+    {
+      "date": "2026-11-30",
+      "time": "22:52:05",
+      "ts": 1796068325,
+      "lat": 32.085,
+      "lon": 34.781,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "UAV/Drone attack \u2014 A lone siren in Tekoa with no local Gaza/Lebanon pattern and OSINT about Iran-U.S. clashes suggests a possible long-range aerial threat, but confidence is low and the alert may be u",
+      "severity": "high",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "uav_drone",
+      "confidence": 0.32,
+      "live": true
     }
   ],
-  "updated": 1796067115
+  "updated": 1796068325
 }
