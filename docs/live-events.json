@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-05-03",
-      "time": "10:00:25",
-      "ts": 1777791625,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d0\u05d1\u05d9\u05d1\u05d9\u05dd",
-      "desc": "Rocket barrage \u2014 Avivim is a northern border area and with no direct OSINT launch claim, the most likely source is Lebanon with a short-range rocket attack",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.78,
-      "live": true
-    },
-    {
-      "date": "2026-05-03",
       "time": "23:42:49",
       "ts": 1777840969,
       "lat": 32.794,
@@ -359,7 +341,25 @@
       "weapon_type": "uav_drone",
       "confidence": 0.72,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "00:05:54",
+      "ts": 1796072754,
+      "lat": 32.085,
+      "lon": 34.781,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "UAV/Drone attack \u2014 The siren area is only one local West Bank community, while the OSINT mentions Iranian UAVs and missiles in a separate theater without direct linkage, so attribution to the active s",
+      "severity": "high",
+      "origin_lat": 33.5,
+      "origin_lon": 48.5,
+      "source_country": "iran",
+      "weapon_type": "uav_drone",
+      "confidence": 0.34,
+      "live": true
     }
   ],
-  "updated": 1796072622
+  "updated": 1796072754
 }
