@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "11:15:56",
-      "ts": 1796112956,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 The sirens are in Tekoa D' and H', which are in the south/central-Judean area and the only recent OSINT is Gaza-related IDF activity with no explicit alternate launch origin, so a Gaz",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.42,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "11:18:24",
       "ts": 1796113104,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.34,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "19:20:59",
+      "ts": 1796142059,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 The siren location is in the south/near Gaza-related area, and the only recent OSINT references Hamas and rocket launch infrastructure in Khan Younis, pointing to a Gaza-origin attack",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.58,
+      "live": true
     }
   ],
-  "updated": 1796141926
+  "updated": 1796142059
 }
