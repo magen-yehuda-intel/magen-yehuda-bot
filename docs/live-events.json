@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-11-30",
-      "time": "20:37:25",
-      "ts": 1796060245,
-      "lat": 31.768,
-      "lon": 35.214,
-      "type": "missile",
-      "actor": "IRGC",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Ballistic missile (unknown) \u2014 Although the active siren area is localized, the recent OSINT explicitly reports renewed missile launches from Iran, which is a higher-confidence source than the siren ge",
-      "severity": "critical",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "ballistic_missile",
-      "confidence": 0.92,
-      "live": true
-    },
-    {
-      "date": "2026-11-30",
       "time": "21:41:52",
       "ts": 1796064112,
       "lat": 32.085,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.58,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "10:31:16",
+      "ts": 1796110276,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 Single local siren in Tekoa near the southern/central seam with no competing regional barrage and OSINT pointing to ongoing Gaza tensions, making a short-range mortar or rocket most like",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.62,
+      "live": true
     }
   ],
-  "updated": 1796110091
+  "updated": 1796110276
 }
