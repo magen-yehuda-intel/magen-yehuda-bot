@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-05-06",
-      "time": "09:39:05",
-      "ts": 1778049545,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05e9\u05ea\u05d5\u05dc\u05d4",
-      "desc": "Rocket barrage \u2014 Active siren in \u05e9\u05ea\u05d5\u05dc\u05d4 on the northern border with recent OSINT describing Hezbollah targets struck in southern Lebanon, making a Lebanon-origin rocket attack most likely.",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.86,
-      "live": true
-    },
-    {
       "date": "2026-05-10",
       "time": "18:59:00",
       "ts": 1778428740,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.46,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:10:27",
+      "ts": 1796105427,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 The active siren area '\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'' is in the West Bank area near the south/central conflict zone, and the recent OSINT about fire toward IDF troops during operational activity is the mo",
+      "severity": "critical",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.78,
+      "live": true
     }
   ],
-  "updated": 1796105294
+  "updated": 1796105427
 }
