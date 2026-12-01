@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:07:23",
-      "ts": 1796105243,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 The siren area is an isolated West Bank settlement/near-Gaza-adjacent tactical area and the recent OSINT about fire directed at IDF troops during operational activity indicates a localiz",
-      "severity": "critical",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.7,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:08:14",
       "ts": 1796105294,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.44,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:36:38",
+      "ts": 1796114198,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A siren in Tekoa D/He is a southern/central West Bank-adjacent area and the only recent OSINT is a Gaza-related strike in Rafah, making a retaliatory or adjacent Gaza-origin rocket th",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.62,
+      "live": true
     }
   ],
-  "updated": 1796114116
+  "updated": 1796114198
 }
