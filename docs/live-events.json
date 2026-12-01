@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "11:15:05",
-      "ts": 1796112905,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 Sirens in Tekoa D' and H' are in the south/West Bank edge near Gaza-adjacent threat zones, and no OSINT indicates a farther-range actor, so the most likely source is a short-range projec",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.52,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "11:15:56",
       "ts": 1796112956,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.32,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "19:18:46",
+      "ts": 1796141926,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 The siren area is in the south and the only relevant recent OSINT references Hamas in Gaza, but there is no explicit launch claim or direct linkage to this alert.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.34,
+      "live": true
     }
   ],
-  "updated": 1796139881
+  "updated": 1796141926
 }
