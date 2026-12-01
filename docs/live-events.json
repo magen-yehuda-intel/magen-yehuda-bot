@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-11-30",
-      "time": "22:31:55",
-      "ts": 1796067115,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Ballistic missile \u2014 Only a local-area siren in Teqoa with unrelated OSINT, while explosions in southern Iran suggest a separate event and not a confirmed launch toward Israel",
-      "severity": "high",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "ballistic_missile",
-      "confidence": 0.32,
-      "live": true
-    },
-    {
-      "date": "2026-11-30",
       "time": "22:52:05",
       "ts": 1796068325,
       "lat": 32.085,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.63,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "10:33:35",
+      "ts": 1796110415,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 The active siren area is in the southern/West Bank vicinity and the only relevant recent OSINT concerns southern Gaza, making a Gaza-origin rocket the most plausible nearby threat des",
+      "severity": "critical",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.7,
+      "live": true
     }
   ],
-  "updated": 1796110292
+  "updated": 1796110415
 }
