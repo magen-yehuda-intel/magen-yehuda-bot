@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:22:33",
-      "ts": 1796109753,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Single local siren area in Tekoa points to a nearby southern threat, but there is no explicit OSINT confirming launch origin and the area is atypical for Gaza envelope alerts.",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.32,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:28:11",
       "ts": 1796110091,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.46,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "15:20:33",
+      "ts": 1796127633,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A single local siren area in Tekoa D' and H' is most consistent with a nearby southern-origin launch, but the available OSINT does not explicitly confirm the source and the location i",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.36,
+      "live": true
     }
   ],
-  "updated": 1796127376
+  "updated": 1796127633
 }
