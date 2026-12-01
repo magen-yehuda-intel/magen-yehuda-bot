@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-11-30",
-      "time": "20:23:22",
-      "ts": 1796059402,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "IRGC",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Ballistic missile \u2014 The only active siren area is a local southern/West Bank location, but the recent OSINT mentions renewed missile launches from Iran, making an Iranian ballistic event possible thou",
-      "severity": "high",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "ballistic_missile",
-      "confidence": 0.33,
-      "live": true
-    },
-    {
-      "date": "2026-11-30",
       "time": "20:33:09",
       "ts": 1796059989,
       "lat": 32.085,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.32,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:31:07",
+      "ts": 1796106667,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 Sirens in Tekoa D' and H' indicate the south/West Bank fringe, and with no launch-origin OSINT the nearest plausible short-range threat is localized fire from the Gaza/Judea-Samaria area",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.33,
+      "live": true
     }
   ],
-  "updated": 1796106298
+  "updated": 1796106667
 }
