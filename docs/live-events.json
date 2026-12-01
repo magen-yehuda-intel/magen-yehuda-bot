@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:31:16",
-      "ts": 1796110276,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 Single local siren in Tekoa near the southern/central seam with no competing regional barrage and OSINT pointing to ongoing Gaza tensions, making a short-range mortar or rocket most like",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.62,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:31:32",
       "ts": 1796110292,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.33,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "16:40:34",
+      "ts": 1796132434,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single siren area in Tekoa (south/central Judean area) without OSINT indicating a distant strike, so the most likely explanation is a short-range rocket or mortar from the nearest sou",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.33,
+      "live": true
     }
   ],
-  "updated": 1796128319
+  "updated": 1796132434
 }
