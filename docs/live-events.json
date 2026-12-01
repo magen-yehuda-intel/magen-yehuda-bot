@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "02:32:52",
-      "ts": 1796081572,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 Single localized siren in Tekoa area with no alternative OSINT threat context most likely reflects a short-range launch from the nearby south/east Gaza-related theater, though the locati",
-      "severity": "critical",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.78,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:04:03",
       "ts": 1796105043,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.45,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:34:21",
+      "ts": 1796114061,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A single southern West Bank-area siren set near Tekoa with no clear opposing-source launch context most likely reflects a local rocket or mortar-style alert from the nearest threat ax",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.46,
+      "live": true
     }
   ],
-  "updated": 1796113929
+  "updated": 1796114061
 }
