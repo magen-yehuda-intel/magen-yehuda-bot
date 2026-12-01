@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "11:18:24",
-      "ts": 1796113104,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Single localized siren in Tekoa D/H area with recent Gaza-related OSINT and no evidence of a wider strategic strike, making a short-range projectile from Gaza the most likely but low-",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.33,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "11:32:09",
       "ts": 1796113929,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.58,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "20:02:49",
+      "ts": 1796144569,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A siren in Tekoa D' and H' is a central-south West Bank area most plausibly affected by short-range fire from Gaza absent any conflicting OSINT, and the recent OSINT is Gaza-related.",
+      "severity": "critical",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.73,
+      "live": true
     }
   ],
-  "updated": 1796142059
+  "updated": 1796144569
 }
