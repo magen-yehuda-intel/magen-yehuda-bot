@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:24:58",
-      "ts": 1796106298,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 A single siren area in the south-facing West Bank area with no explicit launch OSINT is most consistent with a nearby Gaza-origin attack, though confidence is low because the provided",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.32,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:31:07",
       "ts": 1796106667,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.36,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "15:14:02",
+      "ts": 1796127242,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A single local siren area in the south with no contrary OSINT is most consistent with a nearby Gaza-origin rocket attack, though the area listed is ambiguous and confidence is limited",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.55,
+      "live": true
     }
   ],
-  "updated": 1796123612
+  "updated": 1796127242
 }
