@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:41:17",
-      "ts": 1796110877,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 A small number of local sirens in the Gush Etzion area with no confirming OSINT most likely indicate a short-range attack from the south, though the location is unusual and confidence is",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.33,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:45:43",
       "ts": 1796111143,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.56,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:35:46",
+      "ts": 1796139346,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 Siren location in Tekoa D/He is in the southern West Bank area, and with no OSINT indicating long-range fire the most plausible nearby threat is a short-range mortar/rocket spillover, th",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.52,
+      "live": true
     }
   ],
-  "updated": 1796137032
+  "updated": 1796139346
 }
