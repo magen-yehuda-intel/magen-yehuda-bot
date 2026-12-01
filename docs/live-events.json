@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-05-04",
-      "time": "04:05:14",
-      "ts": 1777856714,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d0\u05d3\u05de\u05d9\u05ea",
-      "desc": "Rocket barrage \u2014 Active sirens are in northern border communities near Lebanon, and recent OSINT indicates ongoing Israeli strikes in south Lebanon, making a Hezbollah-linked rocket response most like",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.88,
-      "live": true
-    },
-    {
-      "date": "2026-05-04",
       "time": "04:10:56",
       "ts": 1777857056,
       "lat": 32.794,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.78,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:04:03",
+      "ts": 1796105043,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A single siren area in Tekoa in the south points to the nearest threat axis, but the OSINT does not clearly confirm a launch origin or weapon type.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.35,
+      "live": true
     }
   ],
-  "updated": 1796081572
+  "updated": 1796105043
 }
