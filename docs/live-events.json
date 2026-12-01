@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:28:11",
-      "ts": 1796110091,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Single localized siren area in southern Israel with no contrary launch OSINT suggests the nearest threat is Gaza, though the specific locality is unusual and confidence is moderate.",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.58,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:31:16",
       "ts": 1796110276,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.36,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "15:31:59",
+      "ts": 1796128319,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 Teqoa D' and H are near the south/West Bank interface, and the only relevant recent OSINT indicates active IDF operations in Gaza rather than a long-range strike pattern.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.33,
+      "live": true
     }
   ],
-  "updated": 1796127633
+  "updated": 1796128319
 }
