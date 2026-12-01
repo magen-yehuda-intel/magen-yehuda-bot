@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-11-30",
-      "time": "23:22:14",
-      "ts": 1796070134,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Siren in Tekoa indicates a central/west bank area and the only recent OSINT is a Hamas political statement with no launch claim, so the most likely threat is a sporadic rocket from Ga",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.32,
-      "live": true
-    },
-    {
       "date": "2026-12-01",
       "time": "00:03:42",
       "ts": 1796072622,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.52,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:15:56",
+      "ts": 1796112956,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 The sirens are in Tekoa D' and H', which are in the south/central-Judean area and the only recent OSINT is Gaza-related IDF activity with no explicit alternate launch origin, so a Gaz",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.42,
+      "live": true
     }
   ],
-  "updated": 1796112905
+  "updated": 1796112956
 }
