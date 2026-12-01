@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-11-30",
-      "time": "20:35:12",
-      "ts": 1796060112,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "IRGC",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Ballistic missile (unknown) \u2014 Tequma sirens in the center with recent OSINT reporting renewed missile launches from Iran strongly indicate a long-range Iranian strike rather than a local attack.",
-      "severity": "critical",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "ballistic_missile",
-      "confidence": 0.78,
-      "live": true
-    },
-    {
-      "date": "2026-11-30",
       "time": "20:37:25",
       "ts": 1796060245,
       "lat": 31.768,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.32,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "10:28:11",
+      "ts": 1796110091,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single localized siren area in southern Israel with no contrary launch OSINT suggests the nearest threat is Gaza, though the specific locality is unusual and confidence is moderate.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.58,
+      "live": true
     }
   ],
-  "updated": 1796109753
+  "updated": 1796110091
 }
