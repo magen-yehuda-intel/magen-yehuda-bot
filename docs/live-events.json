@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:14:51",
-      "ts": 1796105691,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Single southern West Bank-area siren pattern without actionable OSINT strongly suggests a nearby short-range launch, but the location is atypical so confidence is low",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.35,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:24:58",
       "ts": 1796106298,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.35,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:13:32",
+      "ts": 1796123612,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 Single localized siren area in Tekoa suggests a nearby short-range launch from the south, but there is no OSINT confirming an attack or origin.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.36,
+      "live": true
     }
   ],
-  "updated": 1796123413
+  "updated": 1796123612
 }
