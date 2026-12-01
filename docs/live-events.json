@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:04:03",
-      "ts": 1796105043,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 A single siren area in Tekoa in the south points to the nearest threat axis, but the OSINT does not clearly confirm a launch origin or weapon type.",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.35,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:07:23",
       "ts": 1796105243,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.46,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:35:16",
+      "ts": 1796114116,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 A single local siren in Tekoa indicates a nearby southern threat, and the only recent OSINT is unrelated to an active launch, so the most likely classification is a short-range Gaza-area",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.44,
+      "live": true
     }
   ],
-  "updated": 1796114061
+  "updated": 1796114116
 }
