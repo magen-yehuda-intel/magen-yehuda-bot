@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:10:27",
-      "ts": 1796105427,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 The active siren area '\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'' is in the West Bank area near the south/central conflict zone, and the recent OSINT about fire toward IDF troops during operational activity is the mo",
-      "severity": "critical",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.78,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "09:14:51",
       "ts": 1796105691,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.72,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "14:10:13",
+      "ts": 1796123413,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single local siren in Tekoa area without relevant OSINT suggests a nearby southern threat, most likely a rocket or mortar from the south, but evidence is weak",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.35,
+      "live": true
     }
   ],
-  "updated": 1796114318
+  "updated": 1796123413
 }
