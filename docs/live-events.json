@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:45:43",
-      "ts": 1796111143,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 A small number of southern West Bank/near-Gaza-type sirens without supporting OSINT most plausibly indicates a short-range local launch, though the location is atypical and confidence is",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.45,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "11:13:43",
       "ts": 1796112823,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.52,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:36:54",
+      "ts": 1796139414,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 The active siren areas are in Tekoa D/H, which is closer to the south/West Bank envelope than to northern or long-range threat corridors, and there is no OSINT indicating Iran, Yemen,",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.34,
+      "live": true
     }
   ],
-  "updated": 1796139346
+  "updated": 1796139414
 }
