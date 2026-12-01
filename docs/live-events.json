@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "00:03:42",
-      "ts": 1796072622,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "IRGC",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "UAV/Drone attack \u2014 A single center/south Jerusalem-area siren is less typical for Gaza and the OSINT indicates an ongoing Iranian UAV/missile launch campaign, making a long-range Iranian strike the mo",
-      "severity": "critical",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "uav_drone",
-      "confidence": 0.72,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "00:05:54",
       "ts": 1796072754,
       "lat": 32.085,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.42,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:18:24",
+      "ts": 1796113104,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single localized siren in Tekoa D/H area with recent Gaza-related OSINT and no evidence of a wider strategic strike, making a short-range projectile from Gaza the most likely but low-",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.33,
+      "live": true
     }
   ],
-  "updated": 1796112956
+  "updated": 1796113104
 }
