@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "10:31:32",
-      "ts": 1796110292,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 The active siren area is in the south/West Bank-adjacent locale, and the only relevant recent OSINT points to Gaza-related activity, making a short-range rocket the most likely threat",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.63,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:33:35",
       "ts": 1796110415,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.33,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "17:47:32",
+      "ts": 1796136452,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hezbollah",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single-area sirens in Tekoa D' and H' point to the south/center edge, but the only relevant recent OSINT is Hezbollah activity with no explicit launch claim, so Lebanon is the likelie",
+      "severity": "high",
+      "origin_lat": 33.85,
+      "origin_lon": 35.86,
+      "source_country": "lebanon",
+      "weapon_type": "rocket",
+      "confidence": 0.62,
+      "live": true
     }
   ],
-  "updated": 1796132434
+  "updated": 1796136452
 }
