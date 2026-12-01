@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-05-10",
-      "time": "18:59:00",
-      "ts": 1778428740,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "Hezbollah",
-      "target": "\u05d6\u05e8\u05e2\u05d9\u05ea",
-      "desc": "Rocket barrage \u2014 Sirens in Z\u05e8\u05e2\u05d9\u05ea and \u05e9\u05d5\u05de\u05e8\u05d4 are northern border communities near Lebanon, and the OSINT provides no competing attack claim, making a Lebanon-origin rocket barrage the most likely assess",
-      "severity": "critical",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.92,
-      "live": true
-    },
-    {
-      "date": "2026-05-10",
       "time": "22:46:12",
       "ts": 1778442372,
       "lat": 32.794,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.78,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:14:51",
+      "ts": 1796105691,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single southern West Bank-area siren pattern without actionable OSINT strongly suggests a nearby short-range launch, but the location is atypical so confidence is low",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.35,
+      "live": true
     }
   ],
-  "updated": 1796105427
+  "updated": 1796105691
 }
