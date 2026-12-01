@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "00:05:54",
-      "ts": 1796072754,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "UAV/Drone attack \u2014 The siren area is only one local West Bank community, while the OSINT mentions Iranian UAVs and missiles in a separate theater without direct linkage, so attribution to the active s",
-      "severity": "high",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "uav_drone",
-      "confidence": 0.34,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "02:32:52",
       "ts": 1796081572,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.33,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "11:32:09",
+      "ts": 1796113929,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "Hamas",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single local siren in Tekoa likely reflects a short-range rocket or mortar from Gaza given the absence of broader OSINT and the nearest threat corridor being the south.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.45,
+      "live": true
     }
   ],
-  "updated": 1796113104
+  "updated": 1796113929
 }
