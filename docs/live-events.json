@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "11:13:43",
-      "ts": 1796112823,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "Hamas",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Rocket barrage \u2014 Single active siren area in Tekoa points to the southern sector and recent OSINT is Gaza-related, making a Gaza rocket the most likely source despite the location being atypical for t",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "rocket",
-      "confidence": 0.62,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "11:15:05",
       "ts": 1796112905,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.34,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "18:44:41",
+      "ts": 1796139881,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Teko'a sirens are in the southern West Bank/Israel rear area, and with no explicit OSINT launch claim the nearest likely active threat is a short-range rocket or indirect fire from Ga",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.32,
+      "live": true
     }
   ],
-  "updated": 1796139414
+  "updated": 1796139881
 }
