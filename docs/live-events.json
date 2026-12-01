@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-11-30",
-      "time": "20:33:09",
-      "ts": 1796059989,
-      "lat": 32.085,
-      "lon": 34.781,
-      "type": "missile",
-      "actor": "IRGC",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Ballistic missile \u2014 A single center-area siren in Tekoa with concurrent OSINT reporting renewed missile launches from Iran indicates a likely long-range Iranian ballistic launch.",
-      "severity": "critical",
-      "origin_lat": 33.5,
-      "origin_lon": 48.5,
-      "source_country": "iran",
-      "weapon_type": "ballistic_missile",
-      "confidence": 0.78,
-      "live": true
-    },
-    {
-      "date": "2026-11-30",
       "time": "20:35:12",
       "ts": 1796060112,
       "lat": 32.085,
@@ -359,7 +341,25 @@
       "weapon_type": "mortar",
       "confidence": 0.33,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "10:22:33",
+      "ts": 1796109753,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 Single local siren area in Tekoa points to a nearby southern threat, but there is no explicit OSINT confirming launch origin and the area is atypical for Gaza envelope alerts.",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.32,
+      "live": true
     }
   ],
-  "updated": 1796106667
+  "updated": 1796109753
 }
