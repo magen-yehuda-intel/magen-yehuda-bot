@@ -2,24 +2,6 @@
   "events": [
     {
       "date": "2026-12-01",
-      "time": "09:31:07",
-      "ts": 1796106667,
-      "lat": 31.252,
-      "lon": 34.791,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
-      "desc": "Mortar fire \u2014 Sirens in Tekoa D' and H' indicate the south/West Bank fringe, and with no launch-origin OSINT the nearest plausible short-range threat is localized fire from the Gaza/Judea-Samaria area",
-      "severity": "high",
-      "origin_lat": 31.42,
-      "origin_lon": 34.35,
-      "source_country": "gaza",
-      "weapon_type": "mortar",
-      "confidence": 0.33,
-      "live": true
-    },
-    {
-      "date": "2026-12-01",
       "time": "10:22:33",
       "ts": 1796109753,
       "lat": 31.252,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.55,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "15:16:16",
+      "ts": 1796127376,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Mortar fire \u2014 A single local siren area in Tekoa D/He points to a nearby short-range attack from the south, but the available OSINT does not confirm a launch origin",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "mortar",
+      "confidence": 0.46,
+      "live": true
     }
   ],
-  "updated": 1796127242
+  "updated": 1796127376
 }
