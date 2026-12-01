@@ -1,24 +1,6 @@
 {
   "events": [
     {
-      "date": "2026-05-10",
-      "time": "22:46:12",
-      "ts": 1778442372,
-      "lat": 32.794,
-      "lon": 34.989,
-      "type": "missile",
-      "actor": "unknown",
-      "target": "\u05e7\u05d9\u05d1\u05d5\u05e5 \u05d3\u05df",
-      "desc": "Rocket barrage \u2014 A single northern border siren in Kibbutz Dan fits a short-range launch from Lebanon, while the OSINT is unrelated Iran diplomacy chatter and does not indicate a different attack sour",
-      "severity": "high",
-      "origin_lat": 33.85,
-      "origin_lon": 35.86,
-      "source_country": "lebanon",
-      "weapon_type": "rocket",
-      "confidence": 0.52,
-      "live": true
-    },
-    {
       "date": "2026-11-30",
       "time": "20:23:22",
       "ts": 1796059402,
@@ -359,7 +341,25 @@
       "weapon_type": "rocket",
       "confidence": 0.35,
       "live": true
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:24:58",
+      "ts": 1796106298,
+      "lat": 31.252,
+      "lon": 34.791,
+      "type": "missile",
+      "actor": "unknown",
+      "target": "\u05ea\u05e7\u05d5\u05e2 \u05d3' \u05d5\u05d4'",
+      "desc": "Rocket barrage \u2014 A single siren area in the south-facing West Bank area with no explicit launch OSINT is most consistent with a nearby Gaza-origin attack, though confidence is low because the provided",
+      "severity": "high",
+      "origin_lat": 31.42,
+      "origin_lon": 34.35,
+      "source_country": "gaza",
+      "weapon_type": "rocket",
+      "confidence": 0.32,
+      "live": true
     }
   ],
-  "updated": 1796105691
+  "updated": 1796106298
 }
