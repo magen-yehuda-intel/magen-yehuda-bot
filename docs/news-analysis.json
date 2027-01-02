@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T03:00:05.705600+00:00",
+  "generated_at": "2027-01-02T03:30:06.618607+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -111,14 +111,6 @@
       "link": "https://www.jpost.com/international/article-919889",
       "topic": "policy",
       "kind": "reported"
-    },
-    {
-      "ts": 1798686703,
-      "src": "Axios",
-      "text": "Trump meets with national security team to weigh fresh strikes on Iran",
-      "link": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team",
-      "topic": "policy",
-      "kind": "reported"
     }
   ],
   "briefs": {
@@ -133,24 +125,12 @@
       "window": "30 min"
     },
     "2": {
-      "mode": "generated",
-      "count": 1,
-      "notes": [
-        {
-          "en": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
-          "he": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
-          "refs": [
-            {
-              "src": "Walla",
-              "ts": 1798853058,
-              "link": "https://www.walla.co.il/news/israel/383969047"
-            }
-          ]
-        }
-      ],
+      "mode": "empty",
+      "count": 0,
+      "notes": [],
       "takeaway": {
-        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
-        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+        "en": "See the linked reports for the latest public information in this window.",
+        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
       },
       "window": "2h"
     },
@@ -222,7 +202,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 14,
+      "count": 13,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -267,7 +247,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T02:57:47.414646+00:00",
+    "since": "2027-01-02T03:00:05.705600+00:00",
     "items": []
   }
 }
