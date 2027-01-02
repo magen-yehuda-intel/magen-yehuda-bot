@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T02:30:05.961804+00:00",
+  "generated_at": "2027-01-02T02:57:47.414646+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -156,19 +156,8 @@
     },
     "6": {
       "mode": "generated",
-      "count": 2,
+      "count": 1,
       "notes": [
-        {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
-          "refs": [
-            {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
-            }
-          ]
-        },
         {
           "en": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
           "he": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
@@ -278,7 +267,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T02:00:06.199613+00:00",
+    "since": "2027-01-02T02:30:05.961804+00:00",
     "items": []
   }
 }
