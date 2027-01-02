@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T07:00:06.265033+00:00",
+  "generated_at": "2027-01-02T07:30:05.823948+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -8,6 +8,14 @@
     "fcdo": true
   },
   "articles": [
+    {
+      "ts": 1798873553,
+      "src": "Jerusalem Post",
+      "text": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+      "link": "https://www.jpost.com/middle-east/article-920092",
+      "topic": "diplomacy",
+      "kind": "reported"
+    },
     {
       "ts": 1798853058,
       "src": "Walla",
@@ -107,22 +115,46 @@
   ],
   "briefs": {
     "0.5": {
-      "mode": "empty",
-      "count": 0,
-      "notes": [],
+      "mode": "generated",
+      "count": 1,
+      "notes": [
+        {
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
+            }
+          ]
+        }
+      ],
       "takeaway": {
-        "en": "See the linked reports for the latest public information in this window.",
-        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
+        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
+        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
       },
       "window": "30 min"
     },
     "2": {
-      "mode": "empty",
-      "count": 0,
-      "notes": [],
+      "mode": "generated",
+      "count": 1,
+      "notes": [
+        {
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
+            }
+          ]
+        }
+      ],
       "takeaway": {
-        "en": "See the linked reports for the latest public information in this window.",
-        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
+        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
+        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
       },
       "window": "2h"
     },
@@ -131,26 +163,26 @@
       "count": 1,
       "notes": [
         {
-          "en": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
-          "he": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "refs": [
             {
-              "src": "Walla",
-              "ts": 1798853058,
-              "link": "https://www.walla.co.il/news/israel/383969047"
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
             }
           ]
         }
       ],
       "takeaway": {
-        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
-        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
+        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
       },
       "window": "6h"
     },
     "24": {
       "mode": "generated",
-      "count": 6,
+      "count": 7,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -175,13 +207,13 @@
           ]
         },
         {
-          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
-          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "refs": [
             {
-              "src": "Al Jazeera",
-              "ts": 1798790839,
-              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
             }
           ]
         }
@@ -194,7 +226,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 12,
+      "count": 13,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -219,13 +251,13 @@
           ]
         },
         {
-          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
-          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "refs": [
             {
-              "src": "Al Jazeera",
-              "ts": 1798790839,
-              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
             }
           ]
         }
@@ -239,7 +271,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T06:30:06.524169+00:00",
+    "since": "2027-01-02T07:00:06.265033+00:00",
     "items": []
   }
 }
