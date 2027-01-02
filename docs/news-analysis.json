@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T15:00:05.788665+00:00",
+  "generated_at": "2027-01-02T15:30:05.935677+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -131,30 +131,18 @@
   ],
   "briefs": {
     "0.5": {
-      "mode": "generated",
-      "count": 1,
-      "notes": [
-        {
-          "en": "Iraq’s US embassy targeted in Iranian drone attacks",
-          "he": "Iraq’s US embassy targeted in Iranian drone attacks",
-          "refs": [
-            {
-              "src": "Al Jazeera",
-              "ts": 1798900518,
-              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
-            }
-          ]
-        }
-      ],
+      "mode": "empty",
+      "count": 0,
+      "notes": [],
       "takeaway": {
-        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
-        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+        "en": "See the linked reports for the latest public information in this window.",
+        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
       },
       "window": "30 min"
     },
     "2": {
       "mode": "generated",
-      "count": 4,
+      "count": 3,
       "notes": [
         {
           "en": "Iraq’s US embassy targeted in Iranian drone attacks",
@@ -164,17 +152,6 @@
               "src": "Al Jazeera",
               "ts": 1798900518,
               "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
-            }
-          ]
-        },
-        {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
             }
           ]
         }
@@ -187,7 +164,7 @@
     },
     "6": {
       "mode": "generated",
-      "count": 5,
+      "count": 4,
       "notes": [
         {
           "en": "Iraq’s US embassy targeted in Iranian drone attacks",
@@ -309,7 +286,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T14:30:05.716407+00:00",
+    "since": "2027-01-02T15:00:05.788665+00:00",
     "items": []
   }
 }
