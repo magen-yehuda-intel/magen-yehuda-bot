@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T16:00:05.937646+00:00",
+  "generated_at": "2027-01-02T16:30:04.935032+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -142,7 +142,7 @@
     },
     "2": {
       "mode": "generated",
-      "count": 3,
+      "count": 1,
       "notes": [
         {
           "en": "Iraq’s US embassy targeted in Iranian drone attacks",
@@ -167,17 +167,6 @@
       "count": 4,
       "notes": [
         {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
-            }
-          ]
-        },
-        {
           "en": "Iraq’s US embassy targeted in Iranian drone attacks",
           "he": "Iraq’s US embassy targeted in Iranian drone attacks",
           "refs": [
@@ -185,6 +174,17 @@
               "src": "Al Jazeera",
               "ts": 1798900518,
               "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
+            }
+          ]
+        },
+        {
+          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798894987,
+              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
             }
           ]
         }
@@ -211,17 +211,6 @@
           ]
         },
         {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
-            }
-          ]
-        },
-        {
           "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
           "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
           "refs": [
@@ -229,6 +218,17 @@
               "src": "Axios",
               "ts": 1798836709,
               "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+            }
+          ]
+        },
+        {
+          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798894987,
+              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
             }
           ]
         }
@@ -255,13 +255,13 @@
           ]
         },
         {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
+          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
           "refs": [
             {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
+              "src": "Al Jazeera",
+              "ts": 1798790839,
+              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
             }
           ]
         },
@@ -286,7 +286,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T15:30:05.935677+00:00",
+    "since": "2027-01-02T16:00:05.937646+00:00",
     "items": []
   }
 }
