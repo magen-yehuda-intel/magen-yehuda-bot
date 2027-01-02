@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T12:00:05.245835+00:00",
+  "generated_at": "2027-01-02T12:30:05.735136+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -175,13 +175,13 @@
           ]
         },
         {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "en": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
+          "he": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
           "refs": [
             {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+              "src": "Jerusalem Post",
+              "ts": 1798825342,
+              "link": "https://www.jpost.com/israel-news/article-920059"
             }
           ]
         },
@@ -219,24 +219,24 @@
           ]
         },
         {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
+          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
           "refs": [
             {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+              "src": "Al Jazeera",
+              "ts": 1798790839,
+              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
             }
           ]
         },
         {
-          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
-          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "en": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
+          "he": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
           "refs": [
             {
               "src": "Jerusalem Post",
-              "ts": 1798873553,
-              "link": "https://www.jpost.com/middle-east/article-920092"
+              "ts": 1798825342,
+              "link": "https://www.jpost.com/israel-news/article-920059"
             }
           ]
         }
@@ -250,7 +250,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T11:30:05.672631+00:00",
+    "since": "2027-01-02T12:00:05.245835+00:00",
     "items": []
   }
 }
