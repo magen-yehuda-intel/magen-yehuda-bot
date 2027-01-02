@@ -58,7 +58,7 @@ for (const page of pages) {
     assert.equal(show(siren,early).key,'active');
     assert.equal(show(ended).key,'quiet');
     assert.match(show(ended).detail,/Not an all-clear/);
-    assert.match(page.source,/id="oref-official" href="https:\/\/t\.me\/PikudHaOref_all"/);
+    assert.doesNotMatch(page.source,/href="https:\/\/t\.me\/PikudHaOref_all/,'readers stay on Magen');
   });
 
   test(`${page.name}: rejects stale or unknown alert snapshots`, () => {

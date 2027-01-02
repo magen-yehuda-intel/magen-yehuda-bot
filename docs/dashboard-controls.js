@@ -7,6 +7,7 @@
   const countryNames = ['Iran','Israel','Lebanon','Syria','Iraq','Jordan','Saudi Arabia','United Arab Emirates','Yemen','Oman','Kuwait','Qatar'];
   const defaults = Object.fromEntries(Object.keys(activeState).map(k => [k, ['borders','osint','sirens'].includes(k)]));
   const MAX_MARKS = 24, MAX_SIREN_PINS = 4;  // the globe draws at most 24 marks
+  const extras = {satellites:false, wind:false};  // extra layers only the 3D map has
   let density = 'sparse', globeSites = false, batch = false, lastAck = null, readyTimer, noticeTimer;
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('centcom-config') || 'null'); } catch (_) {}
@@ -36,7 +37,9 @@
     $('globe-density').value = density;
     $('strike-window').value = String(window._strikeWindowHours || 48);
     each('#feed-time-bar .feed-time-chip', el => { const on = Number(el.dataset.hours) === feedTimeHours; el.classList.toggle('active', on); el.setAttribute('aria-pressed', String(on)); });
-    $('layer-status').textContent = `${Object.values(activeState).filter(Boolean).length} on`;
+    const shown = Object.values(activeState).filter(Boolean).length;
+    $('layer-status').textContent = `${shown} map ${shown === 1 ? 'layer' : 'layers'} on`;
+    window.MagenOverlays?.sync();
     if (!batch && globe3dReady) globe3dPush();
   }
 
@@ -102,23 +105,28 @@
     if (exact2D) need2D('These layers show');
     batch = false; sync();
   }
+  window.MagenGlobeExtras = {
+    on:name => name === 'sites' ? globeSites : extras[name],
+    toggle(name) { if (name === 'sites') globeSites = !globeSites; else extras[name] = !extras[name]; if (!is3D()) toggleGlobe3d(); sync(); },
+  };
   function clearFeedHighlight() {
     if (window._feedHighlight) { map.removeLayer(window._feedHighlight); window._feedHighlight = null; }
   }
   function clearZone() { selectedEventZone = null; MagenView.area = null; $('feed-area').value = ''; $('event-zone-unlock').hidden = true; clearFeedHighlight(); }
-  window.clearAllLayers = () => { globeSites = false; clearZone(); applyLayers({}); notice('Everything is hidden from the map.'); };
+  const noExtras = () => { for (const name of Object.keys(extras)) extras[name] = false; };
+  window.clearAllLayers = () => { globeSites = false; noExtras(); clearZone(); applyLayers({}); notice('Everything is hidden from the map.'); };
   window.showAllLayers = () => applyLayers(Object.fromEntries(Object.keys(activeState).map(k => [k,true])), true);
   window.showUSOnly = () => applyLayers({borders:true,military:true,patrol:true}, true);
   window.showIranOnly = () => applyLayers({borders:true,nuclear:true,missiles:true,naval:true,ad:true,airbases:true,irgc:true,energy:true,sam:true}, true);
   window.saveConfig = () => {
     const cfg = {version:2, activeState:{...activeState}, aircraftMode, fireMode, feedTimeHours, feedCats:[...feedActiveCats], feedSearch:$('feed-search').value,
-      currentBasemap, density, globeSites, globeMap:$('globe3d-map').value, globeStyle:$('globe3d-style').value, selectedEventZone,
+      currentBasemap, density, globeSites, extras:{...extras}, globeMap:$('globe3d-map').value, globeStyle:$('globe3d-style').value, selectedEventZone,
       renderer:is3D() ? '3d' : '2d', strikeWindow:window._strikeWindowHours, briefFontPct};
     localStorage.setItem('centcom-config', JSON.stringify(cfg)); notice('Saved. Magen will open with this view.');
   };
   window.resetConfig = () => {
     localStorage.removeItem('centcom-config'); localStorage.removeItem('strikeWindow');
-    density = 'sparse'; globeSites = false; clearZone(); window.MagenWarRoom?.goLive(); MagenView.at = null;
+    density = 'sparse'; globeSites = false; noExtras(); clearZone(); window.MagenWarRoom?.goLive(); MagenView.at = null;
     feedTimeHours = 2; feedActiveCats.clear(); feedQuery = ''; $('feed-search').value = '';
     aircraftMode = 0; fireMode = 0; window._strikeWindowHours = 48; map.stop(); map.setView([28,52],5);
     $('globe3d-map').value = 'esri-imagery'; $('globe3d-style').value = 'normal'; originals.setBasemap('carto');
@@ -129,24 +137,27 @@
   // At country scale the tags would pile up, so one pin stands for the country. The 2D map and Alerts list every place.
   function sirenPins() {
     const places = sirenPlaces().sort((a, b) => b.areas.length - a.areas.length);
-    return places.slice(0, selectedEventZone || MagenView.area ? MAX_SIREN_PINS : 1).map(p => ({type:'pin', latitude:p.lat, longitude:p.lon, color:'red',
+    return places.slice(0, selectedEventZone || MagenView.area ? MAX_SIREN_PINS : 1).map(p => ({type:'pin', latitude:p.lat, longitude:p.lon, color:'red', effect:'siren',
       label:selectedEventZone || MagenView.area ? 'Siren reported' : 'Sirens in Israel'}));
   }
   // Every name tag covers part of a small map. Phones name only Israel, Iran and countries with reports.
   function countryAreas() {
-    const counts = new Map(MagenNewsPins.groupEvents(activeState.osint ? feedEvents.filter(e => newsMatches(e)) : []).map(g => [g.label, g.events.length]));
+    // A country's own pin carries its name beside the dot. A second name under the dot would be covered by its pulse.
+    const pinned = new Set(activeState.osint && !selectedEventZone ? globe3dPins(feedEvents, Date.now() / 1000).map(p => p.label.split(' · ')[0]) : []);
+    const ringing = activeState.sirens && sirenPlaces().length > 0;
     const inArea = name => !MagenView.area || MagenSituation.areaOf({loc:name}) === MagenView.area;
-    return countryNames.filter(name => inArea(name) && (innerWidth > 1024 || counts.has(name) || name === 'Israel' || name === 'Iran'))
-      .map(name => ({type:'area', target:name, color:'cyan', label:density === 'off' ? '' : MagenNewsPins.countLabel(name, counts.get(name) || 0)}));
+    return countryNames.filter(name => inArea(name) && (innerWidth > 1024 || pinned.has(name) || name === 'Israel' || name === 'Iran'))
+      .map(name => ({type:'area', target:name, color:ringing && name === 'Israel' ? 'red' : 'cyan', label:density === 'off' || pinned.has(name) || (ringing && name === 'Israel' && !MagenView.area && !selectedEventZone) ? '' : name}));
   }
   window.globe3dPins = (events, nowS) => MagenNewsPins.createPins((events || []).filter(e => newsMatches(e)), {
-    labels:density !== 'off', maxPins:innerWidth <= 1024 ? 8 : 12, named:activeState.borders ? countryNames : []});
+    labels:density !== 'off', maxPins:innerWidth <= 1024 ? 8 : 12, freshAfter:MagenView.at === null ? nowS - 900 : Infinity});
   window.globe3dView = (includeCamera = true) => {
     const enabled = [];
     if (activeState.aircraft && aircraftMode !== 3) enabled.push(...(aircraftMode === 2 ? ['military'] : ['military','flights']));
     if (activeState.ships) enabled.push('ais-live-vessels');
     if (activeState.seismic) enabled.push('earthquakes');
     if (globeSites) enabled.push('military-installations');
+    for (const name of Object.keys(extras)) if (extras[name]) enabled.push(name);
     const annotations = activeState.borders ? countryAreas() : [];
     if (activeState.sirens) annotations.push(...sirenPins());
     if (selectedEventZone) annotations.push({type:'pin',latitude:selectedEventZone.lat,longitude:selectedEventZone.lon,color:'amber',label:selectedEventZone.label,...(selectedEventZone.newsEvent ? {clientId:MagenNewsPins.pinId(selectedEventZone.newsEvent)} : {})});
@@ -157,14 +168,18 @@
     if (includeCamera) view.camera = !selectedEventZone && area ? {lat:area.lat,lon:area.lon,altitude_m:area.altitude,heading_deg:0,pitch_deg:-90} : selectedEventZone ? {lat:selectedEventZone.lat,lon:selectedEventZone.lon,altitude_m:selectedEventZone.altitude,heading_deg:0,pitch_deg:-90} : {lat:30.5,lon:47,altitude_m:3800000,heading_deg:0,pitch_deg:-90};
     return view;
   };
-  let dispatchTimer = null, pendingCamera = false;
+  let dispatchTimer = null, pendingCamera = false, lastSent = '';
   window.globe3dPush = (includeCamera = false) => {
     const f = $('globe3d'); if (!globe3dReady || f.hidden) return;
     pendingCamera = pendingCamera || includeCamera;
     clearTimeout(dispatchTimer);
     dispatchTimer = setTimeout(() => {
       if (!globe3dReady || f.hidden) { pendingCamera = false; return; }
-      const id = 'magen-' + (++globe3dSeq); window._lastGlobeCommand = {id, view:globe3dView(pendingCamera)}; pendingCamera = false;
+      const view = globe3dView(pendingCamera), body = JSON.stringify(view);
+      // Sending the same marks again would redraw them and restart every wave.
+      if (!pendingCamera && body === lastSent && window._lastGlobeAck?.ok) return;
+      lastSent = pendingCamera ? '' : body; pendingCamera = false;
+      const id = 'magen-' + (++globe3dSeq); window._lastGlobeCommand = {id, view};
       f.contentWindow.postMessage({type:'gev:view', ...window._lastGlobeCommand}, GLOBE3D_ORIGIN);
     }, 40);
   };
@@ -204,7 +219,7 @@
   map.on('locationerror', () => notice('Your location is not available. Check the browser permission.'));
   window.addEventListener('message', ev => {
     const f = $('globe3d'); if (ev.origin !== GLOBE3D_ORIGIN || ev.source !== f.contentWindow || !ev.data) return;
-    if (ev.data.type === 'gev:ready') { globe3dReady = true; clearTimeout(readyTimer); globe3dPush(!!(selectedEventZone || MagenView.area)); }
+    if (ev.data.type === 'gev:ready') { globe3dReady = true; lastSent = ''; clearTimeout(readyTimer); globe3dPush(!!(selectedEventZone || MagenView.area)); }
     if (ev.data.type === 'gev:view-applied') {
       lastAck = ev.data; window._lastGlobeAck = lastAck;
       if (!lastAck.ok) { console.warn('3D setting failed', lastAck); notice('The 3D map could not apply that setting.'); }
@@ -232,6 +247,7 @@
   }
   if (saved?.version === 2) {
     density = ['off','sparse','balanced'].includes(saved.density) ? saved.density : 'sparse'; globeSites = !!saved.globeSites;
+    for (const name of Object.keys(extras)) extras[name] = saved.extras?.[name] === true;
     if ([24,48,168].includes(saved.strikeWindow)) { window._strikeWindowHours = saved.strikeWindow; localStorage.setItem('strikeWindow', saved.strikeWindow); }
     if (BRIEF_FONT_STEPS.includes(saved.briefFontPct)) { briefFontPct = saved.briefFontPct; applyBriefFont(); }
     feedTimeHours = [1,2,6,24,48].includes(saved.feedTimeHours) ? saved.feedTimeHours : 2;
