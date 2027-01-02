@@ -57,9 +57,10 @@
   window.setBasemap = name => { need2D('Night lights show'); originals.setBasemap(name); sync(); };
 
   function newsMatches(e, ignoreCategories = false) {
-    const now = Date.now()/1000, ts = e.ts || e.timestamp || 0;
+    const now = viewNow(), ts = e.ts || e.timestamp || 0;
     const src = String(e.src || e.source || '').toLowerCase(), type = String(e.type || e.sub_event_type || '').toLowerCase();
-    return (!feedTimeHours || ts >= now - feedTimeHours*3600) && ts <= now + 600 &&
+    return (!feedTimeHours || ts >= now - feedTimeHours*3600) && ts <= now + (MagenView.at === null ? 600 : 0) &&
+      (!MagenView.area || MagenSituation.areaOf(e) === MagenView.area) &&
       !/nasa|firms/.test(src) && !type.includes('fire') &&
       (ignoreCategories || !feedActiveCats.size || feedActiveCats.has(e.side || 'unknown')) &&
       (!feedQuery || feedSearchText(e).includes(feedQuery));
@@ -79,8 +80,9 @@
       return b;
     }));
     if (focused) document.querySelector(`#feed-cat-bar [data-cat="${focused}"]`)?.focus({preventScroll:true});
-    $('feed-filter-toggle').classList.toggle('filtered', feedActiveCats.size > 0);
-    $('feed-filter-toggle').lastChild.textContent = feedActiveCats.size ? `Filter (${feedActiveCats.size})` : 'Filter';
+    const used = feedActiveCats.size + (MagenView.area ? 1 : 0);
+    $('feed-filter-toggle').classList.toggle('filtered', used > 0);
+    $('feed-filter-toggle').lastChild.textContent = used ? `Filter (${used})` : 'Filter';
   }
   window.renderOSINTMarkers = events => originals.renderOSINTMarkers((events || []).filter(e => newsMatches(e)));
   window.syncMapToFeed = () => { if (window._osintEvents) renderOSINTMarkers(window._osintEvents); if (globe3dReady) globe3dPush(); };
@@ -103,7 +105,7 @@
   function clearFeedHighlight() {
     if (window._feedHighlight) { map.removeLayer(window._feedHighlight); window._feedHighlight = null; }
   }
-  function clearZone() { selectedEventZone = null; $('event-zone-unlock').hidden = true; clearFeedHighlight(); }
+  function clearZone() { selectedEventZone = null; MagenView.area = null; $('feed-area').value = ''; $('event-zone-unlock').hidden = true; clearFeedHighlight(); }
   window.clearAllLayers = () => { globeSites = false; clearZone(); applyLayers({}); notice('Everything is hidden from the map.'); };
   window.showAllLayers = () => applyLayers(Object.fromEntries(Object.keys(activeState).map(k => [k,true])), true);
   window.showUSOnly = () => applyLayers({borders:true,military:true,patrol:true}, true);
@@ -116,7 +118,7 @@
   };
   window.resetConfig = () => {
     localStorage.removeItem('centcom-config'); localStorage.removeItem('strikeWindow');
-    density = 'sparse'; globeSites = false; clearZone();
+    density = 'sparse'; globeSites = false; clearZone(); window.MagenWarRoom?.goLive(); MagenView.at = null;
     feedTimeHours = 2; feedActiveCats.clear(); feedQuery = ''; $('feed-search').value = '';
     aircraftMode = 0; fireMode = 0; window._strikeWindowHours = 48; map.stop(); map.setView([28,52],5);
     $('globe3d-map').value = 'esri-imagery'; $('globe3d-style').value = 'normal'; originals.setBasemap('carto');
@@ -127,8 +129,15 @@
   // At country scale the tags would pile up, so one pin stands for the country. The 2D map and Alerts list every place.
   function sirenPins() {
     const places = sirenPlaces().sort((a, b) => b.areas.length - a.areas.length);
-    return places.slice(0, selectedEventZone ? MAX_SIREN_PINS : 1).map(p => ({type:'pin', latitude:p.lat, longitude:p.lon, color:'red',
-      label:selectedEventZone ? 'Siren reported' : 'Sirens in Israel'}));
+    return places.slice(0, selectedEventZone || MagenView.area ? MAX_SIREN_PINS : 1).map(p => ({type:'pin', latitude:p.lat, longitude:p.lon, color:'red',
+      label:selectedEventZone || MagenView.area ? 'Siren reported' : 'Sirens in Israel'}));
+  }
+  // Every name tag covers part of a small map. Phones name only Israel, Iran and countries with reports.
+  function countryAreas() {
+    const counts = new Map(MagenNewsPins.groupEvents(activeState.osint ? feedEvents.filter(e => newsMatches(e)) : []).map(g => [g.label, g.events.length]));
+    const inArea = name => !MagenView.area || MagenSituation.areaOf({loc:name}) === MagenView.area;
+    return countryNames.filter(name => inArea(name) && (innerWidth > 1024 || counts.has(name) || name === 'Israel' || name === 'Iran'))
+      .map(name => ({type:'area', target:name, color:'cyan', label:density === 'off' ? '' : MagenNewsPins.countLabel(name, counts.get(name) || 0)}));
   }
   window.globe3dPins = (events, nowS) => MagenNewsPins.createPins((events || []).filter(e => newsMatches(e)), {
     labels:density !== 'off', maxPins:innerWidth <= 1024 ? 8 : 12, named:activeState.borders ? countryNames : []});
@@ -138,13 +147,14 @@
     if (activeState.ships) enabled.push('ais-live-vessels');
     if (activeState.seismic) enabled.push('earthquakes');
     if (globeSites) enabled.push('military-installations');
-    const annotations = activeState.borders ? countryNames.map(target => ({type:'area',target,color:'cyan',label:''})) : [];
+    const annotations = activeState.borders ? countryAreas() : [];
     if (activeState.sirens) annotations.push(...sirenPins());
     if (selectedEventZone) annotations.push({type:'pin',latitude:selectedEventZone.lat,longitude:selectedEventZone.lon,color:'amber',label:selectedEventZone.label,...(selectedEventZone.newsEvent ? {clientId:MagenNewsPins.pinId(selectedEventZone.newsEvent)} : {})});
     else if (activeState.osint) annotations.push(...globe3dPins(feedEvents, Date.now()/1000));
     const view = {layers:enabled, map:$('globe3d-map').value, style:$('globe3d-style').value, annotations:annotations.slice(0, MAX_MARKS),
       detection:{enabled:density !== 'off', densityPct:density === 'balanced' ? 50 : 25, allocationStrategy:'elastic'}};
-    if (includeCamera) view.camera = selectedEventZone ? {lat:selectedEventZone.lat,lon:selectedEventZone.lon,altitude_m:selectedEventZone.altitude,heading_deg:0,pitch_deg:-90} : {lat:30.5,lon:47,altitude_m:3800000,heading_deg:0,pitch_deg:-90};
+    const area = MagenSituation.AREAS.find(a => a.id === MagenView.area);
+    if (includeCamera) view.camera = !selectedEventZone && area ? {lat:area.lat,lon:area.lon,altitude_m:area.altitude,heading_deg:0,pitch_deg:-90} : selectedEventZone ? {lat:selectedEventZone.lat,lon:selectedEventZone.lon,altitude_m:selectedEventZone.altitude,heading_deg:0,pitch_deg:-90} : {lat:30.5,lon:47,altitude_m:3800000,heading_deg:0,pitch_deg:-90};
     return view;
   };
   let dispatchTimer = null, pendingCamera = false;
@@ -184,7 +194,7 @@
     originals.toggleGlobe3d(); map.invalidateSize(); refreshLegend();
     const previousBatch = batch; batch = true; sync(); batch = previousBatch;
     if (!is3D() && activeState.ships) loadShips();
-    if (is3D()) { if (!batch) globe3dPush(!!selectedEventZone); startReadyTimer(); }
+    if (is3D()) { if (!batch) globe3dPush(!!(selectedEventZone || MagenView.area)); startReadyTimer(); }
   };
   function startReadyTimer() {
     clearTimeout(readyTimer);
@@ -194,7 +204,7 @@
   map.on('locationerror', () => notice('Your location is not available. Check the browser permission.'));
   window.addEventListener('message', ev => {
     const f = $('globe3d'); if (ev.origin !== GLOBE3D_ORIGIN || ev.source !== f.contentWindow || !ev.data) return;
-    if (ev.data.type === 'gev:ready') { globe3dReady = true; clearTimeout(readyTimer); globe3dPush(!!selectedEventZone); }
+    if (ev.data.type === 'gev:ready') { globe3dReady = true; clearTimeout(readyTimer); globe3dPush(!!(selectedEventZone || MagenView.area)); }
     if (ev.data.type === 'gev:view-applied') {
       lastAck = ev.data; window._lastGlobeAck = lastAck;
       if (!lastAck.ok) { console.warn('3D setting failed', lastAck); notice('The 3D map could not apply that setting.'); }

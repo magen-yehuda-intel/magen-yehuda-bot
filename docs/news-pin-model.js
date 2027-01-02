@@ -15,11 +15,12 @@
     });
     return [...groups.values()].map(({keys,...g})=>g);
   }
-  // Countries already carry their name on the map, so their pin shows only the number.
-  function pinLabel(g,named){const n=g.events.length;return named.includes(g.label)?n+(n===1?' report':' reports'):g.label.slice(0,40)+(n>1?' · '+n:'');}
+  function countLabel(name,n){return name.slice(0,40)+(n>1?' · '+n:'');}
+  // A country's name tag carries its count, so its pin needs no second tag.
+  function pinLabel(g,named){return named.includes(g.label)?'':countLabel(g.label,g.events.length);}
   function createPins(events,{labels=true,maxPins=12,named=[]}={}){
     return groupEvents(events).slice(0,maxPins).map(g=>({type:'pin',clientId:g.clientId,latitude:g.lat,longitude:g.lon,color:'amber',label:labels?pinLabel(g,named):''}));
   }
   function validNewsLink(value){try{const u=new URL(String(value));return ['https:','http:'].includes(u.protocol)?u.href:null;}catch(_){return null;}}
-  return {placeName,located,pinId,storyKey,groupEvents,createPins,validNewsLink};
+  return {countLabel,placeName,located,pinId,storyKey,groupEvents,createPins,validNewsLink};
 });
