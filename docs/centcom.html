@@ -2657,7 +2657,8 @@ function renderSirenCard(s, state) {
 function renderCivilNotices() {
   renderAlertStatus();
   const state = readAlerts();
-  const signature = JSON.stringify([state.official, selectedNewsZone, state.notices.map(r => [r.kind, r.url, r.text])]);
+  const postsOf = row => (Array.isArray(row.posts) ? row.posts : []).filter(p => p && Number.isFinite(p.published_at) && typeof p.text === 'string' && p.text);
+  const signature = JSON.stringify([state.official, selectedNewsZone, state.notices.map(r => [r.kind, r.url, postsOf(r).map(p => p.published_at)])]);
   if (signature === officialNoticeSignature) return;
   officialNoticeSignature = signature;
   document.getElementById('official-notices-status').textContent =
@@ -2670,15 +2671,20 @@ function renderCivilNotices() {
   const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.post));
   const focused = list.contains(document.activeElement) ? document.activeElement.parentElement.dataset.post : null;
   const rows = state.notices.map(row => {
-    const item = make('details', 'siren-item'); item.dataset.post = row.url; item.open = open.has(row.url);
+    // Keyed by kind, so a new post does not close the ones being read.
+    const item = make('details', 'siren-item'), posts = postsOf(row); item.dataset.post = row.kind; item.open = open.has(row.kind);
     const head = make('summary'), badge = make('span', 'siren-badge'), what = make('span', 'what'), when = make('small');
     badge.dataset.kind = row.kind; badge.append(iconNode(row.kind === 'siren' ? 'siren' : row.kind === 'early' ? 'warn' : 'bell'));
-    when.append(clockNode(row.published_at), ' · ', agoNode(row.published_at));
+    when.append(clockNode(row.published_at), ' · ', agoNode(row.published_at), posts.length > 1 ? ` · ${posts.length} posts` : '');
     what.append(make('strong', '', officialNoticeLabels[row.kind]), when);
     head.append(badge, what, iconNode('next'));
-    const text = typeof row.text === 'string' && row.text ? make('div', 'siren-areas post-text', row.text) : make('p', 'hint', 'The text of this post is not available right now.');
-    if (row.text) { text.dir = 'rtl'; text.lang = 'he'; }
-    item.append(head, text);
+    item.append(head);
+    for (const post of posts) {
+      const text = make('div', 'siren-areas post-text', post.text); text.dir = 'rtl'; text.lang = 'he';
+      if (posts.length > 1) { const at = make('p', 'hint'); at.append(clockNode(post.published_at)); item.append(at); }
+      item.append(text);
+    }
+    if (!posts.length) item.append(make('p', 'hint', 'The text of this post is not available right now.'));
     return item;
   });
   list.replaceChildren(...rows);

@@ -350,7 +350,7 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
     });
     for (const size of [phone, {width:1440, height:860}]) await check(`siren on the map and official posts read in place, ${size.width}px`, async () => {
       const words = 'ירי רקטות וטילים\nתל אביב - מזרח, חיפה\n<b>היכנסו למרחב המוגן</b>';
-      const p = await open(browser, {...size, alerts:{...room(), mirror:[siren], official:n => [{...post('siren', n - 60, 9), text:words}]}});
+      const p = await open(browser, {...size, alerts:{...room(), mirror:[siren], official:n => [{...post('siren', n - 60, 9), posts:[{published_at:n - 60, text:words}, {published_at:n - 90, text:'אילת'}]}]}});
       await nav(p, 'map').click();
       await p.waitForFunction(() => !document.getElementById('siren-card').hidden, null, {timeout:14000});
       assert.match(await text(p, '#siren-card'), /חיפה[\s\S]*Follow official instructions/); assert.equal(await text(p, '#oref-status'), 'Sirens active now');
@@ -368,7 +368,8 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
       assert.equal(await globe.locator('.gev-fx-siren .gev-fx-wave').first().evaluate(e => getComputedStyle(e).animationName), 'gev-fx-wave');
       await p.waitForTimeout(4000); await shot(p, `siren-${size.width}`);
       await p.locator('#siren-card').click(); await p.locator('#official-notice-list summary').click();
-      assert.equal(await p.locator('#official-notice-list .post-text').textContent(), words, 'the post is shown as text, word for word');
+      assert.deepEqual(await p.locator('#official-notice-list .post-text').allTextContents(), [words, 'אילת'], 'every post is shown as text, word for word');
+      assert.match(await text(p, '#official-notice-list summary'), /2 posts/);
       assert.deepEqual(await p.evaluate(layout), CLEAN); await shot(p, `alerts-${size.width}`);
       assert.deepEqual(p.problems, []); await p.context().close();
     });
