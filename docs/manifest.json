@@ -1,0 +1,53 @@
+{
+  "name": "Magen Yehuda Intel",
+  "short_name": "Magen",
+  "id": "/magen-yehuda-bot/",
+  "description": "Home Front Command alerts, news and a live map",
+  "start_url": "/magen-yehuda-bot/",
+  "scope": "/magen-yehuda-bot/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1016",
+  "theme_color": "#0b1016",
+  "categories": [
+    "news",
+    "security"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Alerts",
+      "url": "/magen-yehuda-bot/#alerts"
+    },
+    {
+      "name": "News",
+      "url": "/magen-yehuda-bot/#news"
+    }
+  ]
+}

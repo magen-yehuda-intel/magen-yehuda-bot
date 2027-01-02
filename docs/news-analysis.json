@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "generated_at": "2027-01-02T02:30:05.961804+00:00",
+  "inputs": {
+    "magen": true,
+    "axios": true,
+    "post": true,
+    "fcdo": true
+  },
+  "articles": [
+    {
+      "ts": 1798853058,
+      "src": "Walla",
+      "text": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+      "link": "https://www.walla.co.il/news/israel/383969047",
+      "topic": "civil",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798836709,
+      "src": "Axios",
+      "text": "Scoop: Trump, Eisenkot speak ahead of New Year's Day U.S. meeting on Iran",
+      "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798825508,
+      "src": "Walla",
+      "text": "רוחות מלחמה: איזנקוט וטראמפ שוחחו בנוגע לאיראן; בריטניה פינתה את שגרירותה מטהרן",
+      "link": "https://www.walla.co.il/news/israel/383969030",
+      "topic": "civil",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798825342,
+      "src": "Jerusalem Post",
+      "text": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
+      "link": "https://www.jpost.com/israel-news/article-920059",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798823151,
+      "src": "UK Foreign Office",
+      "text": "UK Foreign Office temporarily withdraws embassy staff from Iran; embassy operates remotely",
+      "link": "https://www.gov.uk/foreign-travel-advice/iran",
+      "topic": "civil",
+      "kind": "official"
+    },
+    {
+      "ts": 1798790839,
+      "src": "Al Jazeera",
+      "text": "Iran to host foreign ministers of five nations for regional security talks",
+      "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss",
+      "topic": "diplomacy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798761600,
+      "src": "Al Jazeera",
+      "text": "Iran war live: Tehran warns of ‘immediate’ response as Trump mulls strikes",
+      "link": "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?traffic_source=rss",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798749227,
+      "src": "Jerusalem Post",
+      "text": "Syrian president uses Nepalese channel to tell Israel he wants security negotiations resumed",
+      "link": "https://www.jpost.com/middle-east/article-920012",
+      "topic": "diplomacy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798743951,
+      "src": "Jerusalem Post",
+      "text": "Editor's Notes: For an immediate response from Israel, please allow seven weeks - comment",
+      "link": "https://www.jpost.com/opinion/article-919997",
+      "topic": "diplomacy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798721656,
+      "src": "Jerusalem Post",
+      "text": "Liberman: Israel won't be surprised by Iran, but no change to home front yet",
+      "link": "https://www.jpost.com/israel-news/defense-news/article-919960",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798710205,
+      "src": "Jerusalem Post",
+      "text": "Ramat Gan, Herzliya open public bomb shelters for weekend despite unchanged IDF directives",
+      "link": "https://www.jpost.com/israel-news/defense-news/article-919929",
+      "topic": "civil",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798706361,
+      "src": "Al Jazeera",
+      "text": "Oil prices spike after reports Trump considering new strikes on Iran",
+      "link": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798689733,
+      "src": "Jerusalem Post",
+      "text": "Trump weighs renewed Iran offensive as top advisers split over next steps",
+      "link": "https://www.jpost.com/international/article-919889",
+      "topic": "policy",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798686703,
+      "src": "Axios",
+      "text": "Trump meets with national security team to weigh fresh strikes on Iran",
+      "link": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team",
+      "topic": "policy",
+      "kind": "reported"
+    }
+  ],
+  "briefs": {
+    "0.5": {
+      "mode": "empty",
+      "count": 0,
+      "notes": [],
+      "takeaway": {
+        "en": "See the linked reports for the latest public information in this window.",
+        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
+      },
+      "window": "30 min"
+    },
+    "2": {
+      "mode": "generated",
+      "count": 1,
+      "notes": [
+        {
+          "en": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+          "he": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+          "refs": [
+            {
+              "src": "Walla",
+              "ts": 1798853058,
+              "link": "https://www.walla.co.il/news/israel/383969047"
+            }
+          ]
+        }
+      ],
+      "takeaway": {
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+      },
+      "window": "2h"
+    },
+    "6": {
+      "mode": "generated",
+      "count": 2,
+      "notes": [
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+            }
+          ]
+        },
+        {
+          "en": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+          "he": "בעקבות התקיפה באיראן: התחנות התת-קרקעיות בקו האדום נפתחו כמקלטים",
+          "refs": [
+            {
+              "src": "Walla",
+              "ts": 1798853058,
+              "link": "https://www.walla.co.il/news/israel/383969047"
+            }
+          ]
+        }
+      ],
+      "takeaway": {
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+      },
+      "window": "6h"
+    },
+    "24": {
+      "mode": "generated",
+      "count": 6,
+      "notes": [
+        {
+          "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
+          "he": "בריטניה הוציאה זמנית את צוות השגרירות מאיראן. השגרירות ממשיכה לפעול מרחוק.",
+          "refs": [
+            {
+              "src": "UK Foreign Office",
+              "ts": 1798823151,
+              "link": "https://www.gov.uk/foreign-travel-advice/iran"
+            }
+          ]
+        },
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+            }
+          ]
+        },
+        {
+          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
+          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798790839,
+              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+            }
+          ]
+        }
+      ],
+      "takeaway": {
+        "en": "There is reporting on both government deliberations and diplomatic contacts. Neither establishes a decision or an agreement.",
+        "he": "יש דיווחים גם על דיונים בממשלה וגם על מגעים דיפלומטיים. הם אינם מוכיחים שהתקבלה החלטה או שהושג הסכם."
+      },
+      "window": "24h"
+    },
+    "48": {
+      "mode": "generated",
+      "count": 14,
+      "notes": [
+        {
+          "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
+          "he": "בריטניה הוציאה זמנית את צוות השגרירות מאיראן. השגרירות ממשיכה לפעול מרחוק.",
+          "refs": [
+            {
+              "src": "UK Foreign Office",
+              "ts": 1798823151,
+              "link": "https://www.gov.uk/foreign-travel-advice/iran"
+            }
+          ]
+        },
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+            }
+          ]
+        },
+        {
+          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
+          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798790839,
+              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+            }
+          ]
+        }
+      ],
+      "takeaway": {
+        "en": "There is reporting on both government deliberations and diplomatic contacts. Neither establishes a decision or an agreement.",
+        "he": "יש דיווחים גם על דיונים בממשלה וגם על מגעים דיפלומטיים. הם אינם מוכיחים שהתקבלה החלטה או שהושג הסכם."
+      },
+      "window": "48h"
+    }
+  },
+  "changes": {
+    "status": "unchanged",
+    "since": "2027-01-02T02:00:06.199613+00:00",
+    "items": []
+  }
+}
