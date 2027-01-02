@@ -27,4 +27,7 @@ assert.equal(model.groupEvents([first,second])[0].events[0].text,first.text,'new
 const apiRow = {lat:35.69,lon:51.39,text:'Report naming a city',src:'CIG_telegram',ts:20,location:'Tehran'};
 assert.equal(model.groupEvents([apiRow])[0].label,'Tehran','a pin is labelled with its place, never the account that posted it');
 assert.equal(model.groupEvents([{...apiRow,lat:32.0,lon:50.0,location:''}]).length,0,'a report without a known place gets no map pin');
+const iran = {...apiRow,lat:32.43,lon:53.69,location:'Iran'};
+assert.equal(model.createPins([iran,{...iran,text:'Another report'}],{named:['Iran']})[0].label,'','the country name tag already carries the count');
+assert.equal(model.createPins([iran,{...iran,text:'Another report'}],{named:[]})[0].label,'Iran · 2','with borders off the pin names its country');
 console.log('✓ production pins carry identity; coincident stories preserved; links safe; zero coordinates supported');

@@ -25,11 +25,17 @@ async function open(browser, {width, height, touch = false, alerts, hash = '', p
   });
   if (alerts) await context.route('**/api/{oref,oref/history,civil-notices}*', r => {
     const url = r.request().url(), now = Math.floor(Date.now() / 1000), cors = {'access-control-allow-origin':'*'};
+    if (url.includes('history') && alerts.historyDown) return r.fulfill({status:500, headers:cors, body:''});
     const body = url.includes('civil-notices') ? alerts.official && {source:'pikud-haoref-telegram', status:'available', checked_at:now, notices:alerts.official(now)}
       : url.includes('history') ? {alerts:(alerts.history || (() => []))(now)}
       : alerts.mirror && {alerts:alerts.mirror, cache_age_seconds:2, timestamp:new Date().toISOString()};
     return body ? r.fulfill({status:200, headers:cors, contentType:'application/json', body:JSON.stringify(body)}) : r.fulfill({status:503, headers:cors, body:''});
   });
+  if (alerts?.feed) {
+    await context.route('**/api/intel-feed*', r => r.fulfill({status:alerts.feedDown ? 503 : 200, headers:{'access-control-allow-origin':'*'}, contentType:'application/json',
+      body:JSON.stringify({source:alerts.feedSource || 'azure-table', events:alerts.feed(Math.floor(Date.now() / 1000))})}));
+    await context.route('**/news-analysis.json*', r => r.fulfill({status:404, body:''}));
+  }
   const page = await context.newPage();
   page.problems = [];
   page.on('pageerror', e => page.problems.push(e.message));
@@ -39,7 +45,7 @@ async function open(browser, {width, height, touch = false, alerts, hash = '', p
 }
 const post = (kind, at, id) => ({kind, published_at:at, url:`https://t.me/PikudHaOref_all/${id}`});
 const text = (page, sel) => page.locator(sel).innerText();
-const nav = (page, name) => page.locator(`#app-nav [data-panel="${name}"]`);
+const nav = (page, name) => page.locator(name === 'sidebar' ? '#layers-open' : `#app-nav [data-panel="${name}"]`);
 const shot = (page, name) => SHOTS ? page.screenshot({path:path.join(SHOTS, `${name}.png`)}) : null;
 
 function layout() {
@@ -53,7 +59,7 @@ function layout() {
   const words = [...document.querySelectorAll('body *')].filter(e => seen(e) && !e.closest('.leaflet-container') && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()));
   return {
     small: controls.filter(e => box(e).width < 43.5 || box(e).height < 43.5).map(name),
-    outside: controls.filter(e => box(e).left < -1 || box(e).right > innerWidth + 1).map(name),
+    outside: controls.filter(e => !e.closest('#area-strip')).filter(e => box(e).left < -1 || box(e).right > innerWidth + 1).map(name),
     hits, overflow: document.documentElement.scrollWidth - innerWidth,
     tinyText: words.filter(e => parseFloat(getComputedStyle(e).fontSize) < 12).map(name),
     cutSelects: [...document.querySelectorAll('select')].filter(seen).filter(s => {
@@ -71,7 +77,9 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
     for (const [width, height] of [[320,568],[360,740],[390,780],[430,932],[768,1024],[1024,768],[1025,768],[1440,860]]) {
       await check(`${width}px: every screen fits, nothing overlaps, every control is at least 44px`, async () => {
         const page = await open(browser, {width, height, touch:width < 1025});
-        for (const screen of ['map','alerts','feed','brief','sidebar']) {
+        for (const screen of ['map','areas','area','feed','brief','alerts','sidebar']) {
+          if (screen === 'sidebar') await nav(page, 'map').click();
+          if (screen === 'area') { await page.locator('.area-card').first().click(); await page.waitForTimeout(300); assert.deepEqual(await page.evaluate(layout), CLEAN, 'one area'); continue; }
           await nav(page, screen).click();
           await page.waitForTimeout(screen === 'brief' || screen === 'feed' ? 1500 : 250);
           assert.deepEqual(await page.evaluate(layout), CLEAN, screen);
@@ -221,6 +229,118 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
         console.log(`    ${result.passed}/${result.total} checks`); await p.context().close();
       });
     }
+    const saudi = 'Saudi Ministry of Defense announces interception of five missiles toward Al-Kharj';
+    const room = () => ({mirror:[], official:() => [], history:n => [{ts:n - 1260, cat:'1', title:siren.title, areas:['חיפה']}, {ts:n - 10800, cat:'1', title:siren.title, areas:['אילת']}],
+      feed:n => [
+        {ts:n - 300, src:'alpha', text:'Port authority in Kuwait closes the northern harbour after an alarm', location:'Kuwait', lat:29.31, lon:47.48},
+        {ts:n - 600, src:'TASS', text:saudi, location:'Al-Kharj', lat:24.15, lon:47.31},
+        {ts:n - 700, src:'TassAgency_en', text:saudi, location:'Al-Kharj', lat:24.15, lon:47.31},
+        {ts:n - 800, src:'bravo', text:`${saudi}, ministry adds`, location:'Al-Kharj', lat:24.15, lon:47.31},
+        {ts:n - 900, src:'alpha', text:'Officials discuss the next steps without naming any location at all'},
+        {ts:n - 12000, src:'alpha', text:'Earlier report about a power outage in the Tehran suburbs overnight', location:'Tehran', lat:35.69, lon:51.39}]});
+    for (const size of [phone, {width:1440, height:860}]) await check(`timeline and areas, ${size.width}px`, async () => {
+      const data = room(), p = await open(browser, {...size, alerts:data});
+      await nav(p, 'map').click();
+      await p.waitForFunction(() => feedEvents.length === 6 && alertFeed.history.length === 2);
+      assert.equal(await text(p, '#tl-when'), 'Live'); assert.match(await text(p, '#tl-info'), /^5 reports in 2 h$/);
+      // A real press on the line, two hours and a half back.
+      const line = await p.locator('#tl-range').boundingBox();
+      await p.mouse.click(line.x + line.width * (1 - 2.5 / 24), line.y + 22);
+      await p.waitForFunction(() => document.body.classList.contains('past'));
+      assert.match(await text(p, '#tl-info'), /2 h ago · not current/); assert.match(await text(p, '#past-tag'), /^Map at .* not live$/);
+      assert.match(await text(p, '#oref-status'), /^Last alert 2[12] min ago$/, 'the status card stays on now');
+      await p.waitForTimeout(300);
+      assert.deepEqual(await p.evaluate(() => globe3dView(false).annotations.filter(a => a.clientId).map(a => a.label)), ['Tehran']);
+      await nav(p, 'feed').click(); await p.locator('#feed-time-bar [data-hours="2"]').click();
+      assert.match(await text(p, '#feed-list'), /Tehran suburbs/); assert.doesNotMatch(await text(p, '#feed-list'), /Kuwait/); assert.match(await text(p, '#feed-age'), /^Until /);
+      assert.deepEqual(await p.evaluate(layout), CLEAN);
+      data.mirror.push(siren);
+      await p.waitForFunction(() => document.getElementById('oref-status').textContent === 'Sirens active now', null, {timeout:14000});
+      assert.equal(await p.evaluate(() => document.body.classList.contains('past')), true); assert.deepEqual(await p.evaluate(() => sirenPlaces()), [], 'a current siren is not drawn on a past map');
+      data.mirror.length = 0;
+      await p.locator('#tl-live').click(); assert.equal(await text(p, '#tl-when'), 'Live');
+
+      await nav(p, 'areas').click();
+      const gulf = p.locator('.area-card[data-area="gulf"]'); assert.match(await gulf.innerText(), /The Gulf[\s\S]*4\s*reports in 2 h/);
+      assert.match(await text(p, '#areas-body'), /1 report in 2 h with no clear place/); assert.doesNotMatch(await text(p, '#areas-body'), /\b(safe|calm|dangerous)\b/i);
+      await gulf.click(); assert.match(p.url(), /#areas\/gulf$/); assert.equal(await text(p, '#areas-title'), 'The Gulf');
+      assert.match(await text(p, '#areas-body'), /2 sources · 2 more similar reports/); assert.doesNotMatch(await text(p, '#areas-body'), /Tehran/);
+      await p.locator('#areas-body .story summary').click(); await p.locator('#areas-body .story .feed-item').nth(1).waitFor();
+      assert.equal(await p.locator('#areas-body .story .feed-item').count(), 2); assert.match(await text(p, '#areas-body .story'), /does not confirm/);
+      assert.equal(await p.evaluate(() => globe3dView(true).camera.lat), 25.8);
+      assert.deepEqual(await p.evaluate(() => globe3dView(false).annotations.filter(a => a.type === 'area' && !MagenSituation.AREAS.find(x => x.id === 'gulf').places.includes(a.target))), [], 'only this area is named');
+      assert.ok((await p.locator('#map-stage').boundingBox()).height > 150, 'the map stays in view');
+      assert.deepEqual(await p.evaluate(layout), CLEAN);
+      await p.goBack(); await p.waitForFunction(() => document.getElementById('areas-title').textContent === 'Areas'); assert.equal(await p.locator('#areas-panel').isVisible(), true);
+      await p.locator('.area-card[data-area="iran"]').click(); await p.getByRole('button', {name:'Close areas'}).click();
+      await p.waitForFunction(() => !document.querySelector('.panel.open')); await p.waitForTimeout(150); assert.doesNotMatch(p.url(), /#/);
+      assert.equal(await text(p, '#event-zone-unlock'), 'Iran · Show whole map'); await p.locator('#event-zone-unlock').click(); assert.equal(await p.locator('#area-strip').isVisible(), true);
+      await p.evaluate(() => MagenWarRoom.setTime(Date.now() / 1000 - 4000)); await p.locator('#tl-play').click();
+      await p.waitForFunction(() => document.getElementById('tl-when').textContent === 'Live', null, {timeout:6000}); assert.equal(await p.evaluate(() => MagenWarRoom.playing), false);
+      assert.deepEqual(p.problems, []); await p.context().close();
+    });
+    await check('old or failed data is named and never shown as quiet', async () => {
+      const data = room(), p = await open(browser, {...phone, hash:'#areas', alerts:data});
+      await p.waitForFunction(() => feedEvents.length === 6 && alertFeed.history.length === 2);
+      // Siren history worked once, then every read fails.
+      data.historyDown = true;
+      await p.evaluate(() => { alertFeed.historyAt = Date.now() - 5 * 3600000; return pollSirenHistory(); });
+      assert.match(await text(p, '#tl-info'), /sirens not updated since/);
+      assert.match(await text(p, '.area-card[data-area="israel"]'), /Not updated since/);
+      assert.match(await p.locator('#siren-history').textContent(), /Newer sirens may be missing/);
+      assert.ok(await p.locator('#tl-bars .unknown').count() > 5, 'the unread hours are marked');
+      // The same failure with no siren in the list must not become "none".
+      await p.evaluate(() => { alertFeed.history = []; alertFeed.seen = null; renderSirenHistory(); });
+      assert.match(await text(p, '#tl-info'), /siren history unavailable/);
+      assert.doesNotMatch(await text(p, '#areas-body'), /No sirens/);
+      assert.doesNotMatch(await p.locator('#siren-history').textContent(), /No sirens/);
+      // Reports: a failed or partial answer leaves counts blank, not zero.
+      for (const broken of [{feedDown:true}, {feedDown:false, feedSource:'cache-fallback'}]) {
+        Object.assign(data, broken);
+        await p.evaluate(() => { feedCountsAt = 0; loadFeed(); });
+        await p.waitForFunction(() => /report counts unavailable/.test(document.getElementById('tl-info').textContent));
+        await p.waitForTimeout(400);
+        assert.deepEqual(await p.locator('.area-figure b').allInnerTexts().then(x => [...new Set(x)]), ['–'], JSON.stringify(broken));
+        assert.doesNotMatch(await text(p, '#areas-body'), /No reports seen/);
+      }
+      Object.assign(data, {feedSource:'azure-table', historyDown:false});
+      await p.evaluate(() => resumeCivilNotices());
+      await p.waitForFunction(() => /^5 reports in 2 h$/.test(document.getElementById('tl-info').textContent), null, {timeout:9000});
+      assert.deepEqual(p.problems, []); await p.context().close();
+    });
+    await check('a past view never claims there were no sirens, and its controls keep working', async () => {
+      const data = room(), p = await open(browser, {...phone, hash:'#areas', alerts:data});
+      await p.waitForFunction(() => feedEvents.length === 6 && alertFeed.history.length === 2);
+      await p.evaluate(() => MagenWarRoom.setTime(Date.now() / 1000 - 10 * 3600)); await p.waitForTimeout(300);
+      const israel = await text(p, '.area-card[data-area="israel"]');
+      assert.match(israel, /No sirens in the loaded history before .* Not current/); assert.doesNotMatch(israel, /in 24 h/);
+      data.mirror.push(siren);
+      await p.waitForFunction(() => document.getElementById('oref-status').textContent === 'Sirens active now', null, {timeout:14000});
+      assert.ok(Number(await p.locator('#cnt-sirens').textContent()) > 0, 'the Layers count is about now');
+      data.mirror.length = 0;
+      // Far left: a normal, slow press must still open a card.
+      await p.locator('#tl-range').fill('0'); await p.waitForTimeout(1500);
+      const card = await p.locator('.area-card').first().boundingBox();
+      await p.mouse.move(card.x + 60, card.y + 30); await p.mouse.down(); await p.waitForTimeout(150); await p.mouse.up();
+      await p.waitForFunction(() => location.hash.startsWith('#areas/'), null, {timeout:2000});
+      // Reset during a replay goes live and stays live.
+      await p.evaluate(() => MagenWarRoom.setTime(Date.now() / 1000 - 20 * 3600)); await p.locator('#tl-play').click();
+      await p.evaluate(() => resetConfig()); await p.waitForTimeout(1500);
+      assert.equal(await text(p, '#tl-when'), 'Live'); assert.equal(await p.evaluate(() => MagenWarRoom.playing), false);
+      assert.deepEqual(p.problems, []); await p.context().close();
+    });
+    await check('a long area list says what it leaves out', async () => {
+      const many = {mirror:[], official:() => [], feed:n => Array.from({length:90}, (_, i) => ({ts:n - 60 - i * 60, src:`channel${i}`, text:`Item${i}a item${i}b item${i}c item${i}d`, location:'Tehran', lat:35.69, lon:51.39}))};
+      const p = await open(browser, {...phone, hash:'#areas/iran', alerts:many});
+      await p.waitForFunction(() => feedEvents.length === 90); await p.waitForTimeout(400);
+      assert.match(await text(p, '#areas-body'), /Showing the newest 60 of 90/); await p.context().close();
+    });
+    await check('missing siren history is named, and an area link opens that area', async () => {
+      const p = await open(browser, {...phone, hash:'#areas/israel', alerts:{...room(), historyDown:true}});
+      await p.waitForFunction(() => /siren history unavailable/.test(document.getElementById('tl-info').textContent));
+      assert.equal(await text(p, '#areas-title'), 'Israel'); assert.match(await text(p, '#areas-body'), /Siren history unavailable/);
+      await p.context().close();
+    });
     await check('reduced motion stops every animation', async () => {
       const calm = await open(browser, {...phone, alerts:{mirror:[siren], official:() => []}});
       await calm.emulateMedia({reducedMotion:'reduce'});
@@ -229,7 +349,9 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
     if (SHOTS) for (const [label, size] of [['phone', phone], ['desktop', {width:1440, height:860}]]) {
       const p = await open(browser, size);
       await p.waitForFunction(() => window._lastGlobeAck?.ok, null, {timeout:45000}).catch(() => {}); await p.waitForTimeout(5000);
-      for (const s of ['map','alerts','feed','brief','sidebar']) { await nav(p, s).click(); await p.waitForTimeout(2200); await shot(p, `${label}-${s}`); }
+      for (const s of ['map','areas','feed','brief','alerts','sidebar']) { if (s === 'sidebar') await nav(p, 'map').click(); await nav(p, s).click(); await p.waitForTimeout(2200); await shot(p, `${label}-${s}`); }
+      await nav(p, 'areas').click(); await p.locator('.area-card[data-area="iran"]').click(); await p.waitForTimeout(4500); await shot(p, `${label}-area`);
+      await nav(p, 'map').click(); await p.locator('#tl-range').fill('240'); await p.waitForTimeout(3500); await shot(p, `${label}-past`);
       await p.context().close();
     }
   } finally { await browser.close(); }

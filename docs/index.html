@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Magen | Alerts, news and map</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1016">
+<meta name="theme-color" content="#060a0f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <script src="alert-status.js?v=3fba0e2debba"></script>
-<script src="news-pin-model.js?v=8421d8ffb745"></script>
+<script src="news-pin-model.js?v=1a03f2788f9b"></script>
 <script src="news-desk.js?v=7ebc7b721bc9"></script>
+<script src="situation.js?v=5d698bfa5ce3"></script>
 <script id="news-time-helpers">
   // Presentation-only; the clock must work even if the news reader fails to load.
   const MagenNewsTime = (() => {
@@ -35,8 +36,9 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 <style>
 :root {
-  --bg:#0b1016; --surface:#141c25; --surface-2:#1e2935; --line:#263341; --line-strong:#465a6e;
-  --text:#eef3f8; --text-dim:#a9b7c6; --accent:#7cc7ff;
+  --bg:#060a0f; --surface:#0c131b; --surface-2:#152230; --line:#1c2a38; --line-strong:#3a5066;
+  --text:#eaf2f9; --text-dim:#9fb3c6; --accent:#62d6f5; --alert:#ff6b61; --report:#62d6f5; --past:#ffc04d;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --font-body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",Arial,sans-serif;
   /* used by map markers and popups */
   --font-data:var(--font-body); --font-mil:var(--font-body); --font-title:var(--font-body);
@@ -215,7 +217,7 @@ html, body { width:100%; overflow:hidden; background:var(--bg); font-family:var(
    One grid, one menu, one panel at a time. Phone: status on top, menu under the thumb. Desktop: menu on the left. */
 body {
   display:grid; height:100vh; height:100dvh;
-  grid-template:"brand tools" auto "status status" auto "stage stage" minmax(0,1fr) "nav nav" auto / minmax(0,1fr) auto;
+  grid-template:"brand tools" auto "status status" auto "stage stage" minmax(0,1fr) "time time" auto "nav nav" auto / minmax(0,1fr) auto;
   font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
 }
 button, select, input { font:inherit; color:inherit; }
@@ -236,7 +238,7 @@ button, a, select, summary { touch-action:manipulation; -webkit-tap-highlight-co
 /* ═══ ALERT STATUS ═══ */
 #oref-banner {
   grid-area:status; display:flex; align-items:center; gap:12px; width:auto; min-height:64px; margin:0 8px 8px; padding:9px 10px 9px 14px;
-  text-align:start; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  text-align:start; cursor:pointer; background:var(--surface); border:1px solid var(--line-strong); border-radius:8px;
 }
 #oref-banner:hover { background:var(--surface-2); }
 #oref-banner > .icon { color:var(--text-dim); }
@@ -260,13 +262,13 @@ button, a, select, summary { touch-action:manipulation; -webkit-tap-highlight-co
 #map-tools { position:absolute; right:10px; bottom:30px; z-index:10; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 .map-btn {
   display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:48px; min-height:48px; padding:0 14px; cursor:pointer;
-  background:var(--surface); border:1px solid var(--line-strong); border-radius:24px; font-size:14px; font-weight:600; box-shadow:0 2px 10px #0009;
+  background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; font-size:14px; font-weight:600; box-shadow:0 2px 10px #0009;
 }
 .map-btn.round { padding:0; }
 .map-btn:hover { background:var(--surface-2); }
 #event-zone-unlock { position:absolute; top:10px; left:50%; z-index:10; transform:translateX(-50%); max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .toast {
-  position:fixed; left:50%; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:60; transform:translateX(-50%); width:max-content; max-width:min(440px,calc(100vw - 24px));
+  position:fixed; left:50%; bottom:calc(168px + env(safe-area-inset-bottom)); z-index:60; transform:translateX(-50%); width:max-content; max-width:min(440px,calc(100vw - 24px));
   padding:11px 15px; background:#eef3f8; color:#101820; border-radius:10px; font-size:14px; line-height:1.4; box-shadow:0 6px 24px #000a; pointer-events:none;
 }
 #globe-render-failure { position:absolute; top:10px; left:50%; z-index:12; transform:translateX(-50%); width:min(440px,calc(100% - 20px)); padding:14px; background:var(--surface); border:1px solid #a87a26; border-radius:12px; }
@@ -276,11 +278,64 @@ button, a, select, summary { touch-action:manipulation; -webkit-tap-highlight-co
 @keyframes feedPulse { 0%,100% { opacity:.8; stroke-width:2; } 50% { opacity:.2; stroke-width:6; } }
 .leaflet-control-zoom a { width:44px !important; height:44px !important; line-height:44px !important; }
 
+/* ═══ TIMELINE: the one control that moves the map, Areas and News together ═══ */
+#timeline { grid-area:time; display:flex; align-items:center; gap:6px; padding:5px 12px 5px 4px; background:var(--surface); border-top:1px solid var(--line-strong); }
+#tl-play { color:var(--accent); }
+.tl-main { flex:1; min-width:0; }
+.tl-head { display:flex; align-items:baseline; gap:8px; min-height:18px; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+#tl-when { color:var(--accent); font:700 13px/1.3 var(--mono); }
+#tl-info { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+#tl-key i { display:inline-block; width:8px; height:8px; margin:0 3px 0 7px; background:var(--report); }
+#tl-key i.siren { background:var(--alert); }
+.tl-track { position:relative; height:44px; }
+.tl-track svg { position:absolute; inset:2px 0; width:100%; height:40px; background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%; border-bottom:1px solid var(--line-strong); }
+.bar { fill:var(--report); opacity:.72; } .siren { fill:var(--alert); } .later { opacity:.2; } .unknown { fill:#8fa3b5; opacity:.3; }
+#tl-range { position:absolute; inset:0; width:100%; height:44px; margin:0; background:none; -webkit-appearance:none; appearance:none; cursor:ew-resize; touch-action:pan-y; }
+#tl-range::-webkit-slider-runnable-track { height:44px; background:none; }
+#tl-range::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:44px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 5px,var(--text) 5px 9px,transparent 9px); }
+#tl-range::-moz-range-track { height:44px; background:none; }
+#tl-range::-moz-range-thumb { width:14px; height:44px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 5px,var(--text) 5px 9px,transparent 9px); }
+#tl-live { border-color:var(--past); color:var(--past); }
+body.past #timeline { background:#1c1608; border-color:var(--past); }
+body.past #tl-when { color:var(--past); }
+body.past #oref-banner .status-title::before { content:"Now"; flex:none; padding:1px 7px; background:var(--text); color:#0b1016; border-radius:4px; font-size:12px; font-weight:700; }
+body.past #map-stage::after { content:''; position:absolute; inset:0; z-index:5; border:2px solid var(--past); pointer-events:none; }
+
+.tl-ticks { display:flex; justify-content:space-between; color:var(--text-dim); font:12px/1.3 var(--mono); }
+#past-tag { position:absolute; left:10px; top:64px; z-index:11; max-width:calc(100% - 20px); padding:7px 11px; background:var(--past); color:#1a1200; border-radius:6px; font-size:14px; font-weight:700; line-height:1.3; pointer-events:none; }
+
+/* ═══ AREAS ═══ */
+#area-strip { position:absolute; inset:10px 0 auto; z-index:10; display:flex; gap:8px; padding:0 10px; overflow-x:auto; scrollbar-width:none; }
+#area-strip::-webkit-scrollbar { display:none; }
+#stage:has(#event-zone-unlock:not([hidden])) #area-strip { display:none; }
+.area-chip { display:inline-flex; align-items:center; gap:8px; flex:none; min-height:44px; padding:0 12px; background:#0c131bea; border:1px solid var(--line-strong); border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
+.area-chip b { color:var(--accent); font:700 14px var(--mono); }
+.area-chip .icon { width:17px; height:17px; }
+.area-chip.siren { background:#8c1c1c; border-color:#e26a62; } .area-chip.siren b { color:#fff; }
+.area-card { display:flex; flex-direction:column; gap:8px; width:100%; margin-top:12px; padding:12px 14px; text-align:start; background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--line-strong); border-radius:6px; cursor:pointer; }
+.area-card:hover { background:var(--surface-2); border-left-color:var(--accent); }
+.area-head { display:flex; align-items:flex-start; gap:12px; }
+.area-name { flex:1; min-width:0; font-size:17px; font-weight:700; line-height:1.3; }
+.area-card small { display:block; color:var(--text-dim); font-size:12px; font-weight:400; }
+.area-figure { text-align:end; }
+.area-figure b { display:block; font:700 24px/1.1 var(--mono); }
+.spark { display:block; width:100%; height:30px; border-bottom:1px solid var(--line-strong); }
+.area-foot { color:var(--text-dim); font-size:13px; }
+.area-siren { display:block; color:#ffb3ad; font-size:14px; } .area-siren:is(.none,.unknown) { color:var(--text-dim); }
+.area-facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.area-facts b { display:block; font:700 22px/1.1 var(--mono); } .area-facts small { color:var(--text-dim); font-size:13px; }
+#areas-body .spark { margin-bottom:10px; } .area-card .spark { margin:0 !important; }
+.story { margin-bottom:6px; }
+.story > summary { display:flex; align-items:center; gap:8px; min-height:44px; color:var(--text-dim); font-size:14px; cursor:pointer; list-style:none; }
+.story > summary::-webkit-details-marker { display:none; }
+.story > summary .icon { width:16px; height:16px; transition:transform .15s; } .story[open] > summary .icon { transform:rotate(90deg); }
+.story > div { padding-inline-start:12px; border-inline-start:2px solid var(--line-strong); }
+
 /* ═══ MENU ═══ */
 #app-nav { grid-area:nav; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:4px 4px calc(4px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--line); }
 .nav-btn { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:56px; padding:4px 0; background:none; border:0; border-radius:12px; color:var(--text-dim); font-size:12px; font-weight:600; cursor:pointer; }
 .nav-btn:hover { color:var(--text); }
-.nav-btn[aria-current="true"] { color:var(--text); background:#24384a; }
+.nav-btn[aria-current="true"] { color:var(--text); background:linear-gradient(#62d6f526,#62d6f508); box-shadow:inset 0 2px 0 var(--accent); border-radius:4px; }
 .nav-btn[aria-current="true"] .icon { color:var(--accent); }
 .nav-btn.has-new::after { content:''; position:absolute; top:7px; left:calc(50% + 9px); width:9px; height:9px; border-radius:50%; background:#ffb84d; border:2px solid var(--surface); }
 
@@ -340,6 +395,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
 .feed-cat-chip.active { background:#2b4257; border-color:var(--accent); color:#fff; }
 #feed-list { padding-top:0; }
 .feed-item { padding:14px 0 8px; border-bottom:1px solid var(--line); }
+.feed-meta time, .siren-item time, .alert-row time { font-family:var(--mono); font-size:12px; }
 .feed-meta { display:flex; align-items:baseline; gap:6px; color:var(--text-dim); font-size:13px; }
 .feed-meta b { color:#cfdae5; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .feed-meta .spacer { flex:1; }
@@ -355,7 +411,6 @@ input::placeholder { color:#93a3b4; opacity:1; }
 .feed-place { display:inline-flex; align-items:center; min-height:44px; color:var(--text-dim); font-size:14px; }
 
 /* Brief */
-#brief-panel { background:#0b1016; }
 .brief-tools { display:flex; gap:8px; margin-top:8px; }
 .brief-tools .segmented { flex:1; }
 .brief-stamp { display:flex; justify-content:space-between; gap:12px; padding-bottom:12px; color:var(--text-dim); font-size:13px; }
@@ -410,7 +465,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
 .pin-pager { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; color:var(--text-dim); font-size:13px; }
 
 @media (min-width:1025px) {
-  body { grid-template:"brand status tools" auto "nav stage stage" minmax(0,1fr) / 92px minmax(0,1fr) auto; }
+  body { grid-template:"brand status tools" auto "nav stage stage" minmax(0,1fr) "nav time time" auto / 92px minmax(0,1fr) auto; }
   #brand { flex-direction:column; gap:1px; justify-content:center; padding:8px 0; font-size:14px; }
   #clock { display:inline; }
   #header-tools { gap:18px; padding:8px 18px 8px 10px; }
@@ -419,13 +474,24 @@ input::placeholder { color:#93a3b4; opacity:1; }
   #app-nav { display:flex; flex-direction:column; gap:4px; padding:10px 8px; border-top:0; border-right:1px solid var(--line); }
   .nav-btn { min-height:64px; font-size:13px; }
   .panel { right:auto; width:410px; border-right:1px solid var(--line); box-shadow:8px 0 24px #0007; }
-  #stage:has(.panel.open) :is(#map-stage,#event-zone-unlock,#globe-render-failure) { margin-left:410px; }
+  #stage:has(.panel.open) :is(#map-stage,#area-strip) { margin-left:410px; }
+  #stage:has(.panel.open) :is(#event-zone-unlock,#globe-render-failure) { left:calc(50% + 205px); max-width:calc(100% - 430px); }
+  #stage:has(.panel.open) #past-tag { left:420px; }
+  #stage:has(#areas-panel.open) #area-strip { display:none; }
   #stage:has(.panel.open) #map-stage { right:0; }
   #map-tools { right:16px; bottom:34px; }
-  .toast { bottom:28px; }
+  .toast { bottom:110px; }
+  .nav-btn[aria-current="true"] { box-shadow:inset 2px 0 0 var(--accent); }
 }
 @media (max-width:1024px) {
-  #news-pin-bubble { left:8px !important; right:8px; top:auto !important; bottom:calc(76px + env(safe-area-inset-bottom)); width:auto; }
+  /* Brief, Alerts and Layers do not follow the timeline, so a phone gives them its space. */
+  body:is([data-panel="brief"],[data-panel="alerts"],[data-panel="sidebar"]) #timeline { display:none; }
+  /* An open area shares the screen with its part of the map. */
+  .panel.sheet { top:34%; border-top:1px solid var(--line-strong); box-shadow:0 -10px 30px #000a; }
+  #stage:has(.panel.sheet.open) #map-stage { bottom:66%; }
+  /* The timeline right below already has a chart; the space goes to the first story. */
+  .panel.sheet #areas-body > .spark { display:none; }
+  #news-pin-bubble { left:8px !important; right:8px; top:auto !important; bottom:calc(164px + env(safe-area-inset-bottom)); width:auto; }
 }
 @media (max-width:384px) { .official-link .long { display:none; } #brand { padding-inline-end:4px; } }
 @media (max-width:340px) { #brand .icon { display:none; } }
@@ -447,6 +513,10 @@ input::placeholder { color:#93a3b4; opacity:1; }
   <symbol id="i-news" viewBox="0 0 24 24"><path d="M15 18h-5M18 14h-8M10 6h8v4h-8zM4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7zM14 2v5h6M16 13H8M16 17H8M10 9H8"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-areas" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -486,7 +556,10 @@ input::placeholder { color:#93a3b4; opacity:1; }
     <iframe id="globe3d" title="3D map" hidden allow="fullscreen"></iframe>
   </div>
   <button type="button" class="map-btn" id="event-zone-unlock" hidden onclick="unlockEventZone()"></button>
+  <div id="area-strip" role="group" aria-label="Areas"></div>
+  <div id="past-tag" hidden></div>
   <div id="map-tools">
+    <button type="button" class="map-btn" id="layers-open" data-panel="sidebar" onclick="toggleSidebar()"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Layers</button>
     <button type="button" class="map-btn round" aria-label="Show my location" title="Show my location" onclick="map.locate({setView:true,maxZoom:8})"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg></button>
     <button type="button" class="map-btn" id="globe3d-toggle" onclick="toggleGlobe3d()"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="globe3d-toggle-label">3D map</span></button>
   </div>
@@ -510,6 +583,13 @@ input::placeholder { color:#93a3b4; opacity:1; }
     </div>
   </section>
 
+  <!-- AREAS -->
+  <section class="panel" id="areas-panel" aria-labelledby="areas-title" tabindex="-1">
+    <div class="panel-head"><button type="button" class="icon-btn" id="area-back" aria-label="All areas" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button><h2 id="areas-title">Areas</h2><span class="panel-sub" id="areas-sub"></span>
+      <button type="button" class="icon-btn" aria-label="Close areas" onclick="showPanel(null)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="panel-body" id="areas-body"></div>
+  </section>
+
   <!-- NEWS -->
   <section class="panel" id="feed-panel" aria-labelledby="feed-title" tabindex="-1">
     <div class="panel-head"><h2 id="feed-title">News</h2><span class="panel-sub" id="feed-age">Connecting…</span>
@@ -526,7 +606,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
         <button type="button" class="feed-time-chip" data-hours="24">24 h</button>
         <button type="button" class="feed-time-chip" data-hours="48">48 h</button>
       </div>
-      <div id="feed-filters" hidden style="padding-top:10px"><div class="chips" id="feed-cat-bar" role="group" aria-label="Who the report is about"></div></div>
+      <div id="feed-filters" hidden style="padding-top:10px"><label class="field"><span>Area</span><select id="feed-area"><option value="">All areas</option></select></label><div class="chips" id="feed-cat-bar" role="group" aria-label="Who the report is about"></div></div>
     </div>
     <div class="panel-body" id="feed-list"></div>
   </section>
@@ -575,8 +655,8 @@ input::placeholder { color:#93a3b4; opacity:1; }
 
       <h3>Show on the map</h3>
       <button type="button" class="sb-row" data-layer="osint" role="switch"><span class="sb-row-name">News reports</span><span class="sb-row-count" id="cnt-osint" data-only="2d"></span><span class="switch"></span></button>
-      <button type="button" class="sb-row" data-layer="borders" role="switch"><span class="sb-row-name">Country borders</span><span class="switch"></span></button>
-      <button type="button" class="sb-row" data-layer="sirens" role="switch"><span class="sb-row-name">Active siren locations</span><span class="sb-row-count" id="cnt-sirens"></span><span class="switch"></span></button>
+      <button type="button" class="sb-row" data-layer="borders" role="switch"><span class="sb-row-name">Country borders<small>Phones show countries in the news</small></span><span class="switch"></span></button>
+      <button type="button" class="sb-row" data-layer="sirens" role="switch"><span class="sb-row-name">Siren locations<small>The number is for the last 10 minutes, now</small></span><span class="sb-row-count" id="cnt-sirens"></span><span class="switch"></span></button>
       <label class="sb-row has-select"><span class="sb-row-name">Aircraft</span><span class="sb-row-count" id="cnt-aircraft" data-only="2d"></span>
         <select id="aircraft-mode"><option value="0">Off</option><option value="1">All</option><option value="2">Military</option><option value="3">Civilian</option></select></label>
       <button type="button" class="sb-row" data-layer="ships" role="switch"><span class="sb-row-name">Ships<small data-only="3d">Live positions</small><small data-only="2d">Estimated fleet positions, not live</small></span><span class="sb-row-count" id="cnt-ships" data-only="2d"></span><span class="switch"></span></button>
@@ -634,12 +714,22 @@ input::placeholder { color:#93a3b4; opacity:1; }
   </section>
 </main>
 
+<section id="timeline" aria-label="Timeline">
+  <button type="button" class="icon-btn" id="tl-play" aria-label="Replay the last 24 hours"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+  <div class="tl-main">
+    <div class="tl-head"><b id="tl-when">Live</b><span id="tl-info">Loading…</span><span id="tl-key" aria-hidden="true"><i class="siren"></i>sirens<i></i>reports</span></div>
+    <div class="tl-track"><svg id="tl-bars" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="tl-range" min="0" max="288" step="1" value="288" aria-label="Time shown on the map, in Areas and in News"></div>
+    <div class="tl-ticks" aria-hidden="true"><span>24 h ago</span><span>12 h</span><span>Now</span></div>
+  </div>
+  <button type="button" class="btn" id="tl-live" hidden>Live</button>
+</section>
+
 <nav id="app-nav" aria-label="Main">
   <button type="button" class="nav-btn" data-panel="map" aria-current="true"><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg>Map</button>
-  <button type="button" class="nav-btn" data-panel="alerts"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Alerts</button>
+  <button type="button" class="nav-btn" data-panel="areas"><svg class="icon" aria-hidden="true"><use href="#i-areas"/></svg>Areas</button>
   <button type="button" class="nav-btn" data-panel="feed"><svg class="icon" aria-hidden="true"><use href="#i-news"/></svg>News</button>
   <button type="button" class="nav-btn" data-panel="brief"><svg class="icon" aria-hidden="true"><use href="#i-brief"/></svg>Brief</button>
-  <button type="button" class="nav-btn" data-panel="sidebar"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Layers</button>
+  <button type="button" class="nav-btn" data-panel="alerts"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Alerts</button>
 </nav>
 <div id="map-setting-status" class="toast" role="status" hidden></div>
 
@@ -782,19 +872,21 @@ function toggleLayer(name) {
 }
 
 // One panel at a time. The address keeps the open panel, so Back closes it and links can point to it.
-const PANELS = {alerts:'alerts-panel', feed:'feed-panel', brief:'brief-panel', sidebar:'sidebar'};
-const PANEL_HASH = {alerts:'#alerts', feed:'#news', brief:'#brief', sidebar:'#layers'};
+const PANELS = {areas:'areas-panel', alerts:'alerts-panel', feed:'feed-panel', brief:'brief-panel', sidebar:'sidebar'};
+const PANEL_HASH = {areas:'#areas', alerts:'#alerts', feed:'#news', brief:'#brief', sidebar:'#layers'};
 function currentPanel() {
   return Object.keys(PANELS).find(name => document.getElementById(PANELS[name]).classList.contains('open')) || null;
 }
-function navButton(name) { return document.querySelector(`#app-nav [data-panel="${name || 'map'}"]`); }
+function navButton(name) { return document.querySelector(name === 'sidebar' ? '#layers-open' : `#app-nav [data-panel="${name || 'map'}"]`); }
 function applyPanel(name) {
   const before = currentPanel();
   if (name === before) return;
   const hadFocus = before && document.getElementById(PANELS[before]).contains(document.activeElement);
   for (const [key, id] of Object.entries(PANELS)) document.getElementById(id).classList.toggle('open', key === name);
+  document.body.dataset.panel = name || 'map';
+  const tab = navButton(name === 'sidebar' ? null : name);  // layers belong to the map
   document.querySelectorAll('#app-nav [data-panel]').forEach(button => {
-    if (button.dataset.panel === (name || 'map')) button.setAttribute('aria-current', 'true');
+    if (button === tab) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
   });
   window.MagenNewsBubbles?.close();
@@ -806,17 +898,26 @@ function applyPanel(name) {
   if (name === 'brief') loadBrief();
   if (name === 'alerts') pollSirenHistory();
 }
+let closingPanel = false;
+const pageAddress = () => location.pathname + location.search;
+// history.state.depth counts the steps this visit added, so Close leaves no stale entries behind.
 function showPanel(name) {
-  const before = currentPanel();
+  const before = currentPanel(), depth = history.state?.depth || 0;
   if (name === before) return;
   applyPanel(name);
-  const url = location.pathname + location.search + (name ? PANEL_HASH[name] : '');
-  if (name && !before) history.pushState({panel:true}, '', url);
-  else if (!name && history.state?.panel) history.back();
+  if (!name && depth) { closingPanel = true; history.go(-depth); return; }
+  const url = pageAddress() + (name ? PANEL_HASH[name] : '');
+  if (name && !before) history.pushState({depth:1}, '', url);
   else history.replaceState(name ? history.state : null, '', url);
 }
-function panelFromAddress() { return Object.keys(PANEL_HASH).find(name => PANEL_HASH[name] === location.hash) || null; }
-window.addEventListener('popstate', () => applyPanel(panelFromAddress()));
+function panelFromAddress() { const page = location.hash.split('/')[0]; return Object.keys(PANEL_HASH).find(name => PANEL_HASH[name] === page) || null; }
+window.addEventListener('popstate', () => {
+  if (!closingPanel) return applyPanel(panelFromAddress());
+  closingPanel = false;
+  const opened = currentPanel();  // opened while the browser was still going back
+  if (opened) history.pushState({depth:1}, '', pageAddress() + PANEL_HASH[opened]);
+  else if (location.hash) history.replaceState(null, '', pageAddress());
+});
 document.getElementById('app-nav').addEventListener('click', e => {
   const button = e.target.closest('[data-panel]');
   if (button) showPanel(button.dataset.panel === 'map' ? null : button.dataset.panel);
@@ -856,6 +957,8 @@ function setAircraftMode(mode) {
 // LIVE FEED
 // ═══════════════════════════════════════════════════════════
 let feedEvents = [];
+const MagenView = {at:null, area:null};  // at: a chosen past moment, or null for live
+function viewNow() { return MagenView.at ?? Date.now() / 1000; }
 let feedTimeHours = 2;
 let feedActiveCats = new Set();
 const SIDE_LABELS = { israel:'Israel', iran:'Iran', us:'US', iran_proxy:'Iran allies', unknown:'Other' };
@@ -1058,6 +1161,9 @@ let feedViewLatest = null;
 let feedViewCount = 0;
 let feedPrevCount = 0;
 
+// Counts are trusted only while the server's full list is recent. Backup news and partial lists are shown, never counted.
+let feedCountsAt = 0, feedFrom = 0;
+function feedCountsFresh() { return Date.now() - feedCountsAt < 120000; }
 function loadFeed() {
   if (!window.MagenNewsDesk) {
     feedMode = 'unavailable';
@@ -1069,9 +1175,17 @@ function loadFeed() {
   const fetchData = Promise.all([
     apiUrl ? fetch(apiUrl,{cache:'no-store',signal:AbortSignal.timeout(8500)}).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
     getNewsSnapshot(),
-  ]).then(([apiData,snapshot]) => MagenNewsDesk.selectFeed(apiData,snapshot));
+  ]).then(([apiData,snapshot]) => {
+    if (apiData?.source === 'azure-table' && Array.isArray(apiData.events)) {
+      feedCountsAt = Date.now();
+      feedFrom = apiData.events.length >= 2000 ? Math.min(...apiData.events.map(e => Number(e?.ts) || Infinity)) : 0;
+    } else if (feedCountsFresh()) return null;  // one slow answer: keep the full list we have
+    else feedCountsAt = 0;
+    return MagenNewsDesk.selectFeed(apiData,snapshot);
+  });
 
   fetchData.then(data => {
+    if (!data) return;
     feedEvents = data.events;
     feedMode = data.mode;
 
@@ -1097,7 +1211,8 @@ function updateFeedAge() {
   if (feedViewMode === 'unavailable') el.textContent='Current news unavailable';
   else if (feedViewMode === 'filtered-empty') el.textContent='No reports match this view';
   else if (!latest) el.textContent='No recent reports returned';
-  else el.textContent=`${feedViewMode === 'snapshot' ? 'Backup news' : `${feedViewCount} reports`} · newest ${formatAgo(age)}`;
+  else if (MagenView.at !== null) el.textContent=`Until ${newsShortTime.format(MagenView.at*1000)} · ${feedViewCount} reports`;
+  else el.textContent=`${feedViewMode === 'snapshot' ? 'Backup news' : feedCountsAt ? `${feedViewCount} reports` : 'Partial list'} · newest ${formatAgo(age)}`;
 }
 setInterval(updateFeedAge,1000);
 
@@ -1148,9 +1263,9 @@ function feedRow(e) {
   meta.append(source);
   if (e.feedOrigin === 'snapshot') meta.append(make('span', '', 'backup'));
   meta.append(make('span', 'spacer'), clockNode(e.ts), '·', agoNode(e.ts));
-  const text = make('p', 'feed-text', e.text); text.dir = 'auto';
+  const text = make('p', 'feed-text', MagenSituation.cleanText(e.text)); text.dir = 'auto';
   const actions = make('div', 'feed-actions');
-  if (e.text.length > 170 || e.text.split('\n').length > 4) {
+  if (text.textContent.length > 170 || text.textContent.split('\n').length > 4) {
     const more = make('button', 'text-btn'); more.type = 'button';
     const paint = () => {
       const open = openStories.has(key);
@@ -1180,11 +1295,27 @@ function feedRow(e) {
   row.append(meta, text, actions);
   return row;
 }
+const openGroups = new Set();
+function storyRow(story) {
+  const row = feedRow(story.lead), rest = story.events.length - 1;
+  row.storyKeys = story.events.map(MagenNewsPins.storyKey);
+  if (!rest) return row;
+  const key = row.storyKeys.at(-1), fold = make('details', 'story'), head = make('summary'), box = make('div');
+  const sources = story.sources.length;
+  head.append(iconNode('next'), `${sources} ${sources === 1 ? 'source' : 'sources'} · ${rest} more similar ${rest === 1 ? 'report' : 'reports'}`);
+  const fill = () => { if (fold.open && !box.childNodes.length) box.append(make('p', 'hint', 'Grouped by similar wording. This does not confirm them.'), ...story.events.slice(1).map(feedRow)); };
+  fold.append(head, box);
+  fold.open = openGroups.has(key); fill();
+  fold.addEventListener('toggle', () => { if (fold.open) openGroups.add(key); else openGroups.delete(key); fill(); });
+  row.append(fold);
+  return row;
+}
 function renderFeed() {
   feedQuery = feedNorm(document.getElementById('feed-search').value);
-  const now = Date.now() / 1000;
+  const now = viewNow();
   const filtered = feedEvents.filter(e =>
-    (!feedTimeHours || e.ts >= now - feedTimeHours * 3600) &&
+    (!feedTimeHours || e.ts >= now - feedTimeHours * 3600) && e.ts <= now + 1 &&
+    (!MagenView.area || MagenSituation.areaOf(e) === MagenView.area) &&
     (!feedActiveCats.size || feedActiveCats.has(e.side || 'unknown')) &&
     (!feedQuery || feedSearchText(e).includes(feedQuery)));
   const shown = filtered.slice(0, 200);
@@ -1207,10 +1338,10 @@ function renderFeed() {
   const edge = list.getBoundingClientRect().top;
   const reading = list.scrollTop > 0 ? [...list.children].find(row => row.getBoundingClientRect().bottom > edge) : null;
   const offset = reading?.getBoundingClientRect().top;
-  const rows = shown.map(feedRow);
+  const rows = MagenSituation.stories(shown).map(storyRow);
   if (filtered.length > 200) rows.push(make('p', 'empty', `Showing the newest 200 of ${filtered.length}.`));
   list.replaceChildren(...rows);
-  const same = reading && rows.find(row => row.dataset.key === reading.dataset.key);
+  const same = reading && rows.find(row => row.storyKeys?.includes(reading.dataset.key));
   if (same) list.scrollTop += same.getBoundingClientRect().top - offset;
 }
 
@@ -1695,8 +1826,8 @@ function renderOSINTMarkers(events) {
     const srcName = ev.actor1 || ev.source || ev.src || '';
     const srcUrl = getSrcLink(srcName);
     const srcHtml = srcUrl
-      ? `<a href="${srcUrl}" target="_blank" rel="noopener" style="color:#06b6d4;text-decoration:none;border-bottom:1px dotted rgba(6,182,212,0.4)">${srcName}</a>`
-      : srcName;
+      ? `<a href="${srcUrl}" target="_blank" rel="noopener" style="color:#06b6d4;text-decoration:none;border-bottom:1px dotted rgba(6,182,212,0.4)">${feedEscape(srcName)}</a>`
+      : feedEscape(srcName);
     const timeHM = ts ? localTime(ts) : '';
     const dateStr = ts ? localDate(ts) : (ev.date || '');
     const agoStr = ts ? formatAgo(now - ts) : '';
@@ -2320,7 +2451,9 @@ setInterval(() => {
 // PIKUD HAOREF LIVE POLLING
 // ═══════════════════════════════════════════════════════════
 const SIREN_WINDOW = 600;  // siren places stay on the map this long
-const alertFeed = {mirror:'pending', mirrorAt:0, live:[], seen:null, history:[], historyState:'pending'};
+const alertFeed = {mirror:'pending', mirrorAt:0, live:[], seen:null, history:[], historyState:'pending', fullAt:0, historyAt:0, historyFrom:0};
+// historyAt: last good read. historyFrom: where the list begins when the server had to cut it.
+function sirenHistoryFresh() { return Date.now() - alertFeed.historyAt < 90000; }
 function orefNoticeKind(alert) {
   const cat = String(alert?.cat ?? '');
   if (!alert || cat === '101' || alert.isDrill === true) return 'notice';
@@ -2437,16 +2570,18 @@ function renderSirenHistory() {
     if (last && last.ts - row.ts < 90) { last.areas = [...new Set([...last.areas, ...row.areas])]; last.ts = row.ts; }
     else groups.push({ts: row.ts, areas: [...new Set(row.areas)]});
   }
-  const signature = JSON.stringify([alertFeed.historyState, selectedNewsZone, groups]);
+  const stale = !sirenHistoryFresh();
+  const signature = JSON.stringify([alertFeed.historyState, stale && alertFeed.historyAt, selectedNewsZone, groups]);
   if (signature === sirenSignature) return;
   sirenSignature = signature;
   if (!groups.length) {
-    box.replaceChildren(make('p', 'empty', alertFeed.historyState === 'down' ? 'Siren history is unavailable right now.' :
-      alertFeed.historyState === 'pending' ? 'Loading…' : 'No sirens recorded here in the last 6 hours.'));
+    box.replaceChildren(make('p', 'empty', !stale ? 'No sirens recorded here in the last 24 hours. This is not an all-clear.' :
+      alertFeed.historyState === 'pending' ? 'Loading…' : 'Siren history is unavailable right now.'));
     return;
   }
   const open = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.ts));
-  box.replaceChildren(...groups.map(group => {
+  const warning = stale ? [make('p', 'hint', alertFeed.historyAt ? `Not updated since ${newsShortTime.format(alertFeed.historyAt)}. Newer sirens may be missing.` : 'This list is incomplete. Older sirens may be missing.')] : [];
+  box.replaceChildren(...warning, ...groups.map(group => {
     const item = make('details', 'siren-item');
     item.dataset.ts = group.ts;
     item.open = open.has(String(group.ts));
@@ -2465,14 +2600,22 @@ async function pollSirenHistory() {
   if (sirenHistoryBusy) return;
   sirenHistoryBusy = true;
   try {
-    const response = await fetch(`${API_URL}/api/oref/history?hours=6&limit=20`, {cache:'no-store', signal:AbortSignal.timeout(8000)});
+    const full = Date.now() - alertFeed.fullAt > 1800000;
+    const response = await fetch(`${API_URL}/api/oref/history?hours=${full ? 24 : 1}&limit=500`, {cache:'no-store', signal:AbortSignal.timeout(8000)});
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const data = await response.json();
     if (!Array.isArray(data.alerts)) throw new Error('Unexpected history');
-    alertFeed.history = data.alerts
+    const rows = data.alerts
       .filter(a => a && Number.isFinite(a.ts) && orefNoticeKind(a) === 'siren')
-      .map(a => ({ts: Math.round(a.ts), areas: (Array.isArray(a.areas) ? a.areas : []).filter(x => typeof x === 'string' && x)}))
-      .sort((a, b) => b.ts - a.ts);
+      .map(a => ({ts: Math.round(a.ts), areas: (Array.isArray(a.areas) ? a.areas : []).filter(x => typeof x === 'string' && x)}));
+    const oldest = Date.now() / 1000 - 86400, known = new Map();
+    for (const row of [...(full ? [] : alertFeed.history), ...rows]) if (row.ts >= oldest) known.set(`${row.ts}|${row.areas.join()}`, row);
+    alertFeed.history = [...known.values()].sort((a, b) => b.ts - a.ts);
+    if (full) {
+      alertFeed.fullAt = Date.now();
+      alertFeed.historyFrom = data.alerts.length >= 500 ? Math.min(...data.alerts.map(a => Number(a?.ts) || Infinity)) : 0;
+    }
+    alertFeed.historyAt = Date.now();
     alertFeed.historyState = 'ok';
   } catch (_) {
     alertFeed.historyState = 'down';  // entries already shown carry their own time
@@ -2504,9 +2647,11 @@ function resumeCivilNotices() {
   if (Date.now() - alertFeed.mirrorAt > 45000) alertFeed.mirror = 'pending';
   if (normalizeCivilNotices(officialNoticeData, Date.now() / 1000).status !== 'available') officialNoticeAsked = false;
   renderCivilNotices();
+  renderSirenHistory();
   pollCivilNotices();
   pollOref();
   pollSirenHistory();
+  loadFeed();
 }
 function pollOref() {
   const url = dataUrl('oref') + (API_URL ? '' : '?t=' + Date.now());
@@ -2581,11 +2726,11 @@ const OREF_GEO = {
 };
 
 // Places with a siren now or in the last 10 minutes. Areas without known coordinates are listed in Alerts only.
-function sirenPlaces() {
-  const now = Date.now() / 1000;
+function sirenPlaces(at = MagenView.at) {  // null is now
+  const now = at ?? Date.now() / 1000;
   const {live, history} = readAlerts();
-  const names = new Set([...live.filter(a => a.kind === 'siren').flatMap(a => a.areas),
-    ...history.filter(h => h.ts <= now + 60 && now - h.ts <= SIREN_WINDOW).flatMap(h => h.areas)]);
+  const names = new Set([...(at === null ? live : []).filter(a => a.kind === 'siren').flatMap(a => a.areas),
+    ...history.filter(h => h.ts <= now + (at === null ? 60 : 0) && now - h.ts <= SIREN_WINDOW).flatMap(h => h.areas)]);
   const places = new Map();
   for (const area of names) {
     const name = [area, String(area).split(' - ')[0]].find(x => Object.hasOwn(OREF_GEO, x));
@@ -2598,6 +2743,7 @@ function sirenPlaces() {
 }
 let sirenPlacesShown = '[]';
 function updateSirenMarkers() {
+  document.getElementById('cnt-sirens').textContent = sirenPlaces(null).length || '';  // always now, even in a past view
   const places = sirenPlaces();
   const signature = JSON.stringify(places);
   if (signature === sirenPlacesShown) return;
@@ -2606,7 +2752,6 @@ function updateSirenMarkers() {
   for (const place of places) {
     mkSirenMarker(place.lat, place.lon, mkPopup('Sirens reported', '', feedEscape(place.areas.join(' · ')), '#ef4444')).addTo(layers.sirens);
   }
-  document.getElementById('cnt-sirens').textContent = places.length || '';
   if (typeof globe3dPush === 'function') globe3dPush();
 }
 
@@ -2729,8 +2874,9 @@ setInterval(() => {
   if (pins !== globe3dLastPins) { globe3dLastPins = pins; globe3dPush(); }
 }, 60000);
 </script>
-<script src="dashboard-controls.js?v=71a99e58f794"></script>
+<script src="dashboard-controls.js?v=bd26eb45fb43"></script>
 <script src="map-render-recovery.js?v=e3774eed40b7"></script>
-<script src="news-pin-bubbles.js?v=1d64503ff2f2"></script>
+<script src="news-pin-bubbles.js?v=f4365e9fc9bd"></script>
+<script src="war-room.js?v=025aeed264c7"></script>
 </body>
 </html>

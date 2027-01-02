@@ -40,7 +40,7 @@
       head.append(place,shut);
       const meta=make('div','feed-meta'),source=make('b','',news.src||'Unknown source');source.dir='auto';
       meta.append(source,make('span','spacer'),clockNode(news.ts),'·',agoNode(news.ts));
-      const text=make('div','pin-text',news.text);text.dir='auto';
+      const text=make('div','pin-text',MagenSituation.cleanText(news.text));text.dir='auto';
       el.replaceChildren(head,meta,text,make('p','hint','One source. Not independently verified.'));
       const original=model.validNewsLink(news.link),url=original||model.validNewsLink(getSrcLink(news.src||''));
       if(url){const link=make('a','text-btn',original?'Open original':'Open channel');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.append(iconNode('out'));el.append(link);}

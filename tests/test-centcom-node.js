@@ -341,7 +341,7 @@ const shellPage = () => require('fs').readFileSync(require('path').join(__dirnam
 test('Menu', 'one menu with five named destinations on every screen size', () => {
   const nav = shellPage().match(/<nav id="app-nav"[\s\S]*?<\/nav>/)[0];
   const names = [...nav.matchAll(/data-panel="(\w+)"[\s\S]*?<\/svg>([^<]+)<\/button>/g)].map(m => `${m[1]}:${m[2]}`);
-  assertEqual(names.join(), 'map:Map,alerts:Alerts,feed:News,brief:Brief,sidebar:Layers');
+  assertEqual(names.join(), 'map:Map,areas:Areas,feed:News,brief:Brief,alerts:Alerts');
 });
 
 test('Feed Startup', 'no auto-open setTimeout in centcom.html', () => {
