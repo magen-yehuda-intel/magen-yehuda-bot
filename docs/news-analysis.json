@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T04:00:05.747989+00:00",
+  "generated_at": "2027-01-02T04:30:06.206729+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -103,14 +103,6 @@
       "link": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
       "topic": "policy",
       "kind": "reported"
-    },
-    {
-      "ts": 1798689733,
-      "src": "Jerusalem Post",
-      "text": "Trump weighs renewed Iran offensive as top advisers split over next steps",
-      "link": "https://www.jpost.com/international/article-919889",
-      "topic": "policy",
-      "kind": "reported"
     }
   ],
   "briefs": {
@@ -172,17 +164,6 @@
           ]
         },
         {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
-          "refs": [
-            {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
-            }
-          ]
-        },
-        {
           "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
           "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
           "refs": [
@@ -190,6 +171,17 @@
               "src": "Al Jazeera",
               "ts": 1798790839,
               "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+            }
+          ]
+        },
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
             }
           ]
         }
@@ -202,7 +194,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 13,
+      "count": 12,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -216,17 +208,6 @@
           ]
         },
         {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
-          "refs": [
-            {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
-            }
-          ]
-        },
-        {
           "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
           "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
           "refs": [
@@ -234,6 +215,17 @@
               "src": "Al Jazeera",
               "ts": 1798790839,
               "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+            }
+          ]
+        },
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
             }
           ]
         }
@@ -247,7 +239,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T03:30:06.618607+00:00",
+    "since": "2027-01-02T04:00:05.747989+00:00",
     "items": []
   }
 }
