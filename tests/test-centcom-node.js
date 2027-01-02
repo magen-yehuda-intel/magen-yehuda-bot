@@ -367,7 +367,7 @@ test('Panels', 'every panel opens through the same one-at-a-time switch', () => 
 });
 
 test('Controls', 'no emoji is used as a button or menu icon', () => {
-  const body = shellPage().split('<body>')[1].split('<script')[0];
+  const body = shellPage().split(/<body[^>]*>/)[1].split('<script')[0];
   assert(!/\p{Extended_Pictographic}/u.test(body), 'page controls should use the drawn icon set');
 });
 

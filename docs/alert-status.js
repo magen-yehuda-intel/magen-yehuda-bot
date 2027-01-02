@@ -7,7 +7,8 @@
   'use strict';
   const FRESH = 600;    // a report this recent leads the screen
   const WINDOW = 1800;  // older reports are history, not status
-  const OFFICIAL = 'Check official updates.';
+  const OFFICIAL = 'Follow official instructions.';
+  const UNLISTED = `Areas are not listed yet. ${OFFICIAL}`;
 
   function ago(seconds) {
     const s = Math.max(0, seconds);
@@ -46,7 +47,7 @@
     const active = live.filter(r => r.kind === 'siren');
     if (active.length) {
       return {key: 'active', tone: 'danger', title: 'Sirens active now',
-        detail: describe(uniqueAreas(active), region) || 'Open official updates for the areas.'};
+        detail: describe(uniqueAreas(active), region) || UNLISTED};
     }
     const at = (kind) => notices.filter(n => n.kind === kind).map(n => ({at: n.published_at}));
     const siren = newest([...at('siren'), ...history.map(h => ({at: h.ts}))], now);
@@ -57,30 +58,30 @@
       const areas = describe(uniqueAreas(history.filter(h => h.ts <= now + 60 && now - h.ts <= FRESH)), region);
       const extra = early && early.at > siren.at ? 'A newer early warning is out.'
         : ended && ended.at > siren.at ? 'Stand-down for some areas only. Check yours.' : '';
-      return {key: 'siren', tone: 'danger', title: `Sirens reported ${ago(now - siren.at)}`,
-        detail: [areas, extra].filter(Boolean).join(' · ') || 'Open official updates for the areas.'};
+      return {key: 'siren', tone: 'danger', note: extra, title: `Sirens reported ${ago(now - siren.at)}`,
+        detail: [areas, extra].filter(Boolean).join(' · ') || UNLISTED};
     }
     if (early && now - early.at <= FRESH) {
       return {key: 'early', tone: 'warn', title: early.live ? 'Early warning now' : `Early warning ${ago(now - early.at)}`,
         detail: 'Sirens may follow. Check your area.'};
     }
     if (live.some(r => r.kind === 'notice')) {
-      return {key: 'notice', tone: 'recent', title: 'Home Front Command notice', detail: 'Open official updates to read it.'};
+      return {key: 'notice', tone: 'recent', title: 'Home Front Command notice', detail: OFFICIAL};
     }
     const last = [siren, early].filter(Boolean).sort((a, b) => b.at - a.at)[0];
     if (last) {
-      return {key: 'recent', tone: 'recent', title: `Last alert ${ago(now - last.at)}`, detail: `Not an all-clear. ${OFFICIAL}`};
+      return {key: 'recent', tone: 'recent', title: `Last alert ${ago(now - last.at)}`, detail: 'Not an all-clear.'};
     }
     if (mirror === 'down' && official === 'down') {
-      return {key: 'down', tone: 'unknown', title: 'Alert sources unavailable', detail: 'Use Home Front Command directly.'};
+      return {key: 'down', tone: 'unknown', title: 'Alert sources unavailable', detail: OFFICIAL};
     }
     if (mirror === 'down' || official === 'down') {
-      return {key: 'partial', tone: 'unknown', title: 'Some alert sources are down', detail: `Magen may miss alerts. ${OFFICIAL}`};
+      return {key: 'partial', tone: 'unknown', title: 'Some alert sources are down', detail: 'Magen may miss alerts.'};
     }
     if (mirror === 'pending' || official === 'pending') {
       return {key: 'pending', tone: 'unknown', title: 'Checking alerts…', detail: 'Connecting to the alert sources.'};
     }
-    return {key: 'quiet', tone: 'quiet', title: 'No recent alerts seen here', detail: `Not an all-clear. ${OFFICIAL}`};
+    return {key: 'quiet', tone: 'quiet', title: 'No recent Israel alerts', detail: 'Not an all-clear.'};
   }
   return {summarize, ago, areasText, uniqueAreas};
 });

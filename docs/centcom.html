@@ -9,8 +9,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script src="alert-status.js?v=3fba0e2debba"></script>
-<script src="news-pin-model.js?v=1a03f2788f9b"></script>
+<script src="alert-status.js?v=3d62a7b2faa5"></script>
+<script src="news-pin-model.js?v=ed3ced58caf9"></script>
 <script src="news-desk.js?v=7ebc7b721bc9"></script>
 <script src="situation.js?v=5d698bfa5ce3"></script>
 <script id="news-time-helpers">
@@ -217,7 +217,7 @@ html, body { width:100%; overflow:hidden; background:var(--bg); font-family:var(
    One grid, one menu, one panel at a time. Phone: status on top, menu under the thumb. Desktop: menu on the left. */
 body {
   display:grid; height:100vh; height:100dvh;
-  grid-template:"brand tools" auto "status status" auto "stage stage" minmax(0,1fr) "time time" auto "nav nav" auto / minmax(0,1fr) auto;
+  grid-template:"brand status" auto "stage stage" minmax(0,1fr) "time time" auto "nav nav" auto / auto minmax(0,1fr);
   font-size:15px; line-height:1.45; -webkit-font-smoothing:antialiased;
 }
 button, select, input { font:inherit; color:inherit; }
@@ -232,43 +232,50 @@ button, a, select, summary { touch-action:manipulation; -webkit-tap-highlight-co
 #brand .icon { color:var(--accent); }
 #header-tools { grid-area:tools; display:flex; align-items:center; gap:10px; padding:calc(4px + env(safe-area-inset-top)) 12px 4px 0; }
 #clock { display:none; color:var(--text-dim); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.official-link { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 2px; color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; white-space:nowrap; }
-.official-link .icon { width:16px; height:16px; }
 
-/* ═══ ALERT STATUS ═══ */
+/* ═══ LIVE ALERT LINE: one icon, one line. It always describes now. ═══ */
 #oref-banner {
-  grid-area:status; display:flex; align-items:center; gap:12px; width:auto; min-height:64px; margin:0 8px 8px; padding:9px 10px 9px 14px;
-  text-align:start; cursor:pointer; background:var(--surface); border:1px solid var(--line-strong); border-radius:8px;
+  grid-area:status; position:relative; display:flex; align-items:center; gap:9px; min-width:0; min-height:44px; overflow:hidden;
+  margin:calc(4px + env(safe-area-inset-top)) 8px 4px 0; padding:4px 12px 4px 10px; text-align:start; cursor:pointer;
+  background:none; border:1px solid transparent; border-radius:8px; transition:background .3s, border-color .3s;
 }
 #oref-banner:hover { background:var(--surface-2); }
-#oref-banner > .icon { color:var(--text-dim); }
-#oref-banner .status-copy { flex:1; min-width:0; }
-#oref-banner .status-title { display:flex; align-items:center; gap:8px; font-size:17px; font-weight:700; line-height:1.25; }
-#oref-banner .status-detail { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; margin-top:2px; color:var(--text-dim); font-size:14px; line-height:1.35; }
+.status-mark { position:relative; display:inline-flex; flex:none; color:var(--text-dim); }
+.status-mark .icon { width:20px; height:20px; }
+.status-copy { display:flex; align-items:baseline; gap:8px; flex:1; min-width:0; white-space:nowrap; }
+.status-title { display:flex; align-items:center; gap:7px; flex:0 1 auto; min-width:0; font-size:14px; font-weight:700; line-height:1.3; }
+#oref-status { overflow:hidden; text-overflow:ellipsis; }
+.status-detail { flex:1 1 0; min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--text-dim); font-size:13px; }
+#live-dot { flex:none; width:8px; height:8px; border-radius:50%; background:#6c7f91; }
+#live-dot.on { background:var(--accent); animation:live-dot 2.4s ease-out infinite; }
+@keyframes live-dot { from { box-shadow:0 0 0 0 #62d6f5a0; } 70%,to { box-shadow:0 0 0 8px #62d6f500; } }
 #oref-banner[data-tone="danger"] { background:#8c1c1c; border-color:#e26a62; }
-#oref-banner[data-tone="danger"] :is(.icon,.status-detail) { color:#ffe3e0; }
+#oref-banner[data-tone="danger"] :is(.status-mark,.status-detail) { color:#ffe3e0; }
 #oref-banner[data-tone="warn"] { background:#5c3d05; border-color:#d79a2b; }
-#oref-banner[data-tone="warn"] :is(.icon,.status-detail) { color:#ffeac2; }
-#oref-banner[data-tone="recent"] { border-color:#a87a26; }
+#oref-banner[data-tone="warn"] :is(.status-mark,.status-detail) { color:#ffeac2; }
+#oref-banner[data-tone="warn"] .status-mark .icon { animation:rock 2.4s ease-in-out infinite; }
 #oref-banner[data-tone="recent"] .status-mark { color:#ffd07a; }
-#oref-pulse { display:none; width:10px; height:10px; border-radius:50%; background:#fff; flex:none; }
+#oref-pulse { display:none; width:9px; height:9px; border-radius:50%; background:#fff; flex:none; }
 #oref-banner.alert-active #oref-pulse { display:inline-block; animation:oref-alert-pulse 1.7s ease-out infinite; }
+#oref-banner.alert-active .status-mark .icon { animation:rock 1.2s ease-in-out infinite; }
+#oref-banner.alert-active::after { content:''; position:absolute; inset:0; background:linear-gradient(100deg,transparent 35%,#ffffff30 50%,transparent 65%); transform:translateX(-100%); animation:sheen 2.8s ease-in-out infinite; pointer-events:none; }
+body.past #oref-banner .status-title::before { content:"Now"; flex:none; padding:1px 7px; background:var(--text); color:#0b1016; border-radius:4px; font-size:12px; font-weight:700; }
 @keyframes oref-alert-pulse { from { box-shadow:0 0 0 0 #ffffffb0; } to { box-shadow:0 0 0 9px #ffffff00; } }
+@keyframes rock { 0%,100% { transform:rotate(-9deg); } 50% { transform:rotate(9deg); } }
+@keyframes sheen { 60%,100% { transform:translateX(100%); } }
 
 /* ═══ MAP ═══ */
 #stage { grid-area:stage; position:relative; min-height:0; overflow:hidden; background:#000; }
 #map-stage { position:absolute; inset:0; isolation:isolate; }
 #map, #globe3d { position:absolute; inset:0; width:100%; height:100%; border:0; background:#05080c; }
-#map-tools { position:absolute; right:10px; bottom:30px; z-index:10; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
 .map-btn {
   display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:48px; min-height:48px; padding:0 14px; cursor:pointer;
   background:var(--surface); border:1px solid var(--line-strong); border-radius:8px; font-size:14px; font-weight:600; box-shadow:0 2px 10px #0009;
 }
 .map-btn.round { padding:0; }
 .map-btn:hover { background:var(--surface-2); }
-#event-zone-unlock { position:absolute; top:10px; left:50%; z-index:10; transform:translateX(-50%); max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .toast {
-  position:fixed; left:50%; bottom:calc(168px + env(safe-area-inset-bottom)); z-index:60; transform:translateX(-50%); width:max-content; max-width:min(440px,calc(100vw - 24px));
+  position:fixed; left:50%; bottom:calc(130px + env(safe-area-inset-bottom)); z-index:60; transform:translateX(-50%); width:max-content; max-width:min(440px,calc(100vw - 24px));
   padding:11px 15px; background:#eef3f8; color:#101820; border-radius:10px; font-size:14px; line-height:1.4; box-shadow:0 6px 24px #000a; pointer-events:none;
 }
 #globe-render-failure { position:absolute; top:10px; left:50%; z-index:12; transform:translateX(-50%); width:min(440px,calc(100% - 20px)); padding:14px; background:var(--surface); border:1px solid #a87a26; border-radius:12px; }
@@ -278,34 +285,104 @@ button, a, select, summary { touch-action:manipulation; -webkit-tap-highlight-co
 @keyframes feedPulse { 0%,100% { opacity:.8; stroke-width:2; } 50% { opacity:.2; stroke-width:6; } }
 .leaflet-control-zoom a { width:44px !important; height:44px !important; line-height:44px !important; }
 
-/* ═══ TIMELINE: the one control that moves the map, Areas and News together ═══ */
-#timeline { grid-area:time; display:flex; align-items:center; gap:6px; padding:5px 12px 5px 4px; background:var(--surface); border-top:1px solid var(--line-strong); }
+/* ═══ TIMELINE: one thin line that moves the map, Areas and News together. It can be hidden. ═══ */
+#timeline { grid-area:time; display:flex; align-items:center; gap:2px; padding:3px 2px; background:var(--bg); }
+body.no-timeline #timeline { display:none !important; }
 #tl-play { color:var(--accent); }
-.tl-main { flex:1; min-width:0; }
-.tl-head { display:flex; align-items:baseline; gap:8px; min-height:18px; font-size:12px; color:var(--text-dim); white-space:nowrap; }
-#tl-when { color:var(--accent); font:700 13px/1.3 var(--mono); }
+.tl-track { position:relative; flex:1; min-width:0; height:48px; }
+.tl-head { position:absolute; inset:0 0 auto; display:flex; align-items:baseline; gap:8px; height:16px; font-size:12px; line-height:16px; color:var(--text-dim); white-space:nowrap; }
+#tl-when { color:var(--accent); font:700 12px/16px var(--mono); }
 #tl-info { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; }
-#tl-key i { display:inline-block; width:8px; height:8px; margin:0 3px 0 7px; background:var(--report); }
+#tl-key i { display:inline-block; width:7px; height:7px; margin:0 3px 0 7px; border-radius:2px; background:var(--report); }
 #tl-key i.siren { background:var(--alert); }
-.tl-track { position:relative; height:44px; }
-.tl-track svg { position:absolute; inset:2px 0; width:100%; height:40px; background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%; border-bottom:1px solid var(--line-strong); }
+#tl-bars { position:absolute; left:0; top:17px; width:100%; height:30px; border-bottom:1px solid var(--line-strong); }
 .bar { fill:var(--report); opacity:.72; } .siren { fill:var(--alert); } .later { opacity:.2; } .unknown { fill:#8fa3b5; opacity:.3; }
-#tl-range { position:absolute; inset:0; width:100%; height:44px; margin:0; background:none; -webkit-appearance:none; appearance:none; cursor:ew-resize; touch-action:pan-y; }
-#tl-range::-webkit-slider-runnable-track { height:44px; background:none; }
-#tl-range::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:44px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 5px,var(--text) 5px 9px,transparent 9px); }
-#tl-range::-moz-range-track { height:44px; background:none; }
-#tl-range::-moz-range-thumb { width:14px; height:44px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 5px,var(--text) 5px 9px,transparent 9px); }
-#tl-live { border-color:var(--past); color:var(--past); }
-body.past #timeline { background:#1c1608; border-color:var(--past); }
+/* The line's live end keeps beating while it shows now. */
+.tl-track::after { content:''; position:absolute; right:-3px; bottom:-2px; width:7px; height:7px; border-radius:50%; background:var(--accent); animation:live-dot 2.4s ease-out infinite; pointer-events:none; }
+body.past .tl-track::after { display:none; }
+#tl-range { position:absolute; inset:0; width:100%; height:48px; margin:0; background:none; -webkit-appearance:none; appearance:none; cursor:ew-resize; touch-action:pan-y; }
+#tl-range::-webkit-slider-runnable-track { height:48px; background:none; }
+#tl-range::-webkit-slider-thumb { -webkit-appearance:none; width:14px; height:32px; margin-top:16px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 6px,var(--text) 6px 8px,transparent 8px); }
+#tl-range::-moz-range-track { height:48px; background:none; }
+#tl-range::-moz-range-thumb { width:14px; height:32px; border:0; border-radius:3px; background:linear-gradient(90deg,transparent 6px,var(--text) 6px 8px,transparent 8px); }
+#tl-live { margin-left:6px; border-color:var(--past); color:var(--past); }
+body.past #timeline { background:#1c1608; }
 body.past #tl-when { color:var(--past); }
-body.past #oref-banner .status-title::before { content:"Now"; flex:none; padding:1px 7px; background:var(--text); color:#0b1016; border-radius:4px; font-size:12px; font-weight:700; }
 body.past #map-stage::after { content:''; position:absolute; inset:0; z-index:5; border:2px solid var(--past); pointer-events:none; }
+#timeline.fresh .bar, .entering .spark .bar { transform-box:fill-box; transform-origin:bottom; animation:grow .7s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes grow { from { transform:scaleY(0); } }
 
-.tl-ticks { display:flex; justify-content:space-between; color:var(--text-dim); font:12px/1.3 var(--mono); }
-#past-tag { position:absolute; left:10px; top:64px; z-index:11; max-width:calc(100% - 20px); padding:7px 11px; background:var(--past); color:#1a1200; border-radius:6px; font-size:14px; font-weight:700; line-height:1.3; pointer-events:none; }
+/* ═══ OVERLAYS ON THE MAP: a stack at the top, switches at the side ═══ */
+#map-hud { position:absolute; inset:0 0 auto; z-index:10; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:10px; pointer-events:none; }
+#map-hud > * { pointer-events:auto; }
+#past-tag { max-width:100%; padding:7px 11px; background:var(--past); color:#1a1200; border-radius:6px; font-size:14px; font-weight:700; line-height:1.3; }
+#event-zone-unlock { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; animation:rise .3s both; }
+#headline { position:relative; display:block; width:100%; max-width:460px; min-height:50px; padding:6px 12px 8px; overflow:hidden; text-align:start; cursor:pointer; background:#0a1119d9; border:1px solid var(--line-strong); border-left:3px solid var(--accent); border-radius:6px; }
+#headline:hover { background:#152230ee; }
+.headline-item { display:block; min-width:0; }
+.headline-item.moved { animation:headline .45s cubic-bezier(.2,.8,.3,1) both; }
+.headline-item.moved::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:2px; background:var(--accent); transform-origin:left; animation:countdown 7s linear both; }
+.headline-meta { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--text-dim); font-size:12px; line-height:16px; }
+.headline-meta b { color:var(--accent); font-weight:700; }
+.headline-text { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; line-height:20px; }
+@keyframes headline { from { opacity:0; transform:translateY(10px); } }
+@keyframes countdown { from { transform:scaleX(0); opacity:.9; } to { transform:scaleX(1); opacity:.5; } }
+#siren-card { display:flex; align-items:center; gap:14px; width:100%; max-width:460px; min-height:64px; padding:9px 14px 9px 16px; text-align:start; cursor:pointer; background:#4d0f12ee; border:1px solid #e26a62; border-radius:8px; color:#fff; animation:rise .35s both; }
+#siren-card[data-kind="early"] { background:#4a3104f0; border-color:#d79a2b; }
+#siren-card:hover { background:#6a1518f5; }
+#siren-card strong { display:block; font-size:16px; line-height:1.3; }
+#siren-card .siren-where { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; color:#ffdcd9; font-size:14px; line-height:1.4; }
+/* News headlines wait while a siren is on the screen. */
+#stage:has(#siren-card:not([hidden])) #headline { display:none; }
+.siren-badge { position:relative; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; flex:none; border-radius:50%; background:#3a1a1e; color:#ff8f87; }
+.siren-badge .icon { width:18px; height:18px; color:inherit; }
+.siren-badge.live { background:#c02626; color:#fff; }
+.siren-badge.live::before, .siren-badge.live::after { content:''; position:absolute; inset:0; border-radius:50%; border:2px solid #ff6b61; animation:wave 2.2s ease-out infinite; }
+.siren-badge.live::after { animation-delay:1.1s; }
+.siren-badge.live .icon { animation:rock 1.2s ease-in-out infinite; }
+.siren-badge[data-kind="early"] { background:#3d2b08; color:#ffc04d; } .siren-badge[data-kind="ended"] { background:var(--surface-2); color:var(--text-dim); }
+@keyframes wave { from { transform:scale(.9); opacity:.9; } to { transform:scale(1.7); opacity:0; } }
+body.siren-now #map-stage::before { content:''; position:absolute; inset:0; z-index:6; pointer-events:none; box-shadow:inset 0 0 60px 8px #ff2d2d; animation:edge 2s ease-in-out infinite; }
+@keyframes edge { 0%,100% { opacity:.25; } 50% { opacity:.75; } }
+
+#map-tools { position:absolute; right:10px; bottom:30px; z-index:11; display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.map-btn[aria-expanded="true"] { border-color:var(--accent); color:var(--accent); }
+#overlay-tray { position:absolute; right:68px; bottom:30px; z-index:12; width:min(300px,calc(100% - 78px)); max-height:calc(100% - 40px); overflow-y:auto; padding:8px; background:#0a1119f2; border:1px solid var(--line-strong); border-radius:10px; box-shadow:0 10px 30px #000b; transform-origin:bottom right; animation:tray .22s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes tray { from { opacity:0; transform:scale(.9); } }
+#overlay-list { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.overlay-switch { display:flex; align-items:center; gap:8px; min-height:46px; padding:4px 9px; text-align:start; cursor:pointer; background:var(--surface); border:1px solid var(--line); border-radius:7px; color:var(--text-dim); font-size:13px; font-weight:600; line-height:1.2; transition:background .2s, color .2s, border-color .2s; }
+.overlay-switch .icon { width:19px; height:19px; }
+.overlay-switch[aria-pressed="true"] { background:#103243; border-color:var(--accent); color:#fff; }
+.overlay-switch[aria-pressed="true"] .icon { color:var(--accent); animation:pop .35s both; }
+#overlay-tray > .text-btn { width:100%; justify-content:center; margin-top:4px; }
+
+#map-loading { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:#05080c; color:var(--text-dim); font-size:14px; pointer-events:none; }
+.scope { position:relative; width:112px; height:112px; border-radius:50%; border:1px solid #62d6f566; background:radial-gradient(circle,transparent 32%,#62d6f533 33% 34%,transparent 35% 65%,#62d6f533 66% 67%,transparent 68%); overflow:hidden; }
+.scope::after { content:''; position:absolute; inset:0; background:conic-gradient(transparent 75%,#62d6f599); animation:turn 2.4s linear infinite; }
+@keyframes turn { to { transform:rotate(1turn); } }
+
+/* ═══ MOTION: things that arrive, open or change ═══ */
+@keyframes rise { from { opacity:0; transform:translateY(12px); } }
+@keyframes pop { 50% { transform:scale(1.22); } }
+@keyframes new-item { from { background:#62d6f538; } to { background:transparent; } }
+.nav-btn[aria-current="true"] .icon { animation:pop .35s both; }
+.nav-btn.bump .icon { animation:bump .8s both; }
+.nav-btn.has-new::after { animation:live-dot-warn 2s ease-out infinite; }
+@keyframes bump { 25% { transform:translateY(-6px); } 50% { transform:none; } 70% { transform:translateY(-3px); } }
+@keyframes live-dot-warn { from { box-shadow:0 0 0 0 #ffb84da0; } 70%,to { box-shadow:0 0 0 8px #ffb84d00; } }
+.panel.entering .panel-body > *, .panel.entering #feed-list > *, .panel.entering #siren-history > *, .panel.entering #brief-content > * { animation:rise .38s cubic-bezier(.2,.8,.3,1) both; }
+.panel.entering :is(.panel-body,#feed-list,#siren-history,#brief-content) > :nth-child(2) { animation-delay:.05s; }
+.panel.entering :is(.panel-body,#feed-list,#siren-history,#brief-content) > :nth-child(3) { animation-delay:.1s; }
+.panel.entering :is(.panel-body,#feed-list,#siren-history,#brief-content) > :nth-child(4) { animation-delay:.15s; }
+.panel.entering :is(.panel-body,#feed-list,#siren-history,#brief-content) > :nth-child(n+5) { animation-delay:.2s; }
+.feed-item.is-new { animation:new-item 3.5s ease-out both; }
+.area-chip.siren { animation:live-dot-alert 2s ease-out infinite; }
+@keyframes live-dot-alert { from { box-shadow:0 0 0 0 #ff6b61a0; } 70%,to { box-shadow:0 0 0 9px #ff6b6100; } }
+.btn:active, .map-btn:active, .overlay-switch:active, .area-card:active, .nav-btn:active .icon { transform:scale(.96); }
+.area-card { transition:background .2s, border-color .2s, transform .12s; }
 
 /* ═══ AREAS ═══ */
-#area-strip { position:absolute; inset:10px 0 auto; z-index:10; display:flex; gap:8px; padding:0 10px; overflow-x:auto; scrollbar-width:none; }
+#area-strip { display:flex; gap:8px; max-width:100%; overflow-x:auto; scrollbar-width:none; }
 #area-strip::-webkit-scrollbar { display:none; }
 #stage:has(#event-zone-unlock:not([hidden])) #area-strip { display:none; }
 .area-chip { display:inline-flex; align-items:center; gap:8px; flex:none; min-height:44px; padding:0 12px; background:#0c131bea; border:1px solid var(--line-strong); border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; }
@@ -379,11 +456,12 @@ input::placeholder { color:#93a3b4; opacity:1; }
 .siren-item { border-bottom:1px solid var(--line); }
 .siren-item summary { display:flex; align-items:center; gap:10px; min-height:60px; padding:9px 0; cursor:pointer; list-style:none; }
 .siren-item summary::-webkit-details-marker { display:none; }
-.siren-item summary .icon { transition:transform .15s; color:var(--text-dim); }
-.siren-item[open] summary .icon { transform:rotate(90deg); }
+.siren-item summary > .icon { transition:transform .15s; color:var(--text-dim); }
+.siren-item[open] summary > .icon { transform:rotate(90deg); }
 .siren-item .what { flex:1; min-width:0; }
 .siren-item strong { display:block; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .siren-item small { color:var(--text-dim); font-size:13px; }
+.post-text { white-space:pre-line; }
 .siren-areas { padding:0 0 14px; color:#d3dde7; font-size:15px; line-height:1.7; }
 
 /* News */
@@ -427,6 +505,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
 .news-analysis-row { padding:.65em 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
 .news-analysis-row:last-child { border-bottom:0; }
 .news-source { color:var(--text); text-decoration:underline; text-decoration-color:#5f93b8; text-underline-offset:3px; }
+.news-analysis-row > .news-source { display:inline-flex; align-items:center; min-height:44px; }
 .brief-citations .news-source { display:inline-flex; align-items:center; min-width:44px; min-height:44px; color:var(--accent); }
 .news-analysis-label { display:block; margin-top:.2em; color:var(--text-dim); font-size:.86em; }
 .news-analysis-label[data-kind="official"] { color:#a5e6bf; }
@@ -469,38 +548,48 @@ input::placeholder { color:#93a3b4; opacity:1; }
   #brand { flex-direction:column; gap:1px; justify-content:center; padding:8px 0; font-size:14px; }
   #clock { display:inline; }
   #header-tools { gap:18px; padding:8px 18px 8px 10px; }
-  #oref-banner { width:100%; max-width:640px; min-height:56px; margin:8px 0; padding:6px 10px 6px 14px; }
-  #oref-banner .status-detail { -webkit-line-clamp:1; }
+  #oref-banner { justify-self:start; max-width:100%; margin:6px 0; }
+  #map-tools { align-items:stretch; }
+  .status-title { font-size:15px; }
   #app-nav { display:flex; flex-direction:column; gap:4px; padding:10px 8px; border-top:0; border-right:1px solid var(--line); }
   .nav-btn { min-height:64px; font-size:13px; }
   .panel { right:auto; width:410px; border-right:1px solid var(--line); box-shadow:8px 0 24px #0007; }
-  #stage:has(.panel.open) :is(#map-stage,#area-strip) { margin-left:410px; }
-  #stage:has(.panel.open) :is(#event-zone-unlock,#globe-render-failure) { left:calc(50% + 205px); max-width:calc(100% - 430px); }
-  #stage:has(.panel.open) #past-tag { left:420px; }
+  #stage:has(.panel.open) :is(#map-stage,#map-hud) { margin-left:410px; }
+  #stage:has(.panel.open) #globe-render-failure { left:calc(50% + 205px); max-width:calc(100% - 430px); }
   #stage:has(#areas-panel.open) #area-strip { display:none; }
   #stage:has(.panel.open) #map-stage { right:0; }
-  #map-tools { right:16px; bottom:34px; }
-  .toast { bottom:110px; }
+  #map-tools { right:16px; bottom:34px; } #overlay-tray { right:150px; bottom:34px; }
+  .toast { bottom:84px; }
   .nav-btn[aria-current="true"] { box-shadow:inset 2px 0 0 var(--accent); }
 }
 @media (max-width:1024px) {
-  /* Brief, Alerts and Layers do not follow the timeline, so a phone gives them its space. */
-  body:is([data-panel="brief"],[data-panel="alerts"],[data-panel="sidebar"]) #timeline { display:none; }
+  /* A phone shows the timeline with the map. In Areas and News it appears only while a past time is chosen. */
+  body:is([data-panel="brief"],[data-panel="alerts"],[data-panel="sidebar"]), body:not(.past):is([data-panel="areas"],[data-panel="feed"]) { --tl:none; }
+  #timeline { display:var(--tl,flex); }
+  /* The menu already leads to Areas, and Settings has the map type, so the map keeps its space. */
+  #header-tools, #area-strip, #globe3d-toggle { display:none; }
+  /* One icon and one line at the top: the alert line. */
+  #brand { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+  #oref-banner { grid-column:1 / -1; margin-left:8px; }
+  /* The card on the map lists the areas, so the line above it does not repeat them. */
+  body[data-panel="map"]:has(#siren-card:not([hidden])) .status-detail { display:none; }
+  .map-btn.compact { width:48px; padding:0; } .map-btn.compact span { display:none; }
+  #stage:has(.panel.sheet.open) #headline { display:none; }
   /* An open area shares the screen with its part of the map. */
   .panel.sheet { top:34%; border-top:1px solid var(--line-strong); box-shadow:0 -10px 30px #000a; }
   #stage:has(.panel.sheet.open) #map-stage { bottom:66%; }
   /* The timeline right below already has a chart; the space goes to the first story. */
   .panel.sheet #areas-body > .spark { display:none; }
-  #news-pin-bubble { left:8px !important; right:8px; top:auto !important; bottom:calc(164px + env(safe-area-inset-bottom)); width:auto; }
+  #news-pin-bubble { left:8px !important; right:8px; top:auto !important; bottom:calc(126px + env(safe-area-inset-bottom)); width:auto; }
 }
-@media (max-width:384px) { .official-link .long { display:none; } #brand { padding-inline-end:4px; } }
-@media (max-width:340px) { #brand .icon { display:none; } }
+@media (max-width:384px) { #tl-key { display:none; } }
+@media (max-width:340px) { #live-dot { display:none; } .status-title { font-size:13px; } .status-detail { font-size:12px; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
 }
 </style>
 </head>
-<body>
+<body data-panel="map">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
@@ -517,6 +606,16 @@ input::placeholder { color:#93a3b4; opacity:1; }
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-5a5 5 0 0 1 10 0v5zM4.5 21h15M12 2.5v2.2M4.6 5.6l1.6 1.6M19.4 5.6l-1.6 1.6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 7 .5L16 5.5c1-1 2.6-1.3 3-.9s.1 2-.9 3L13.6 12l.5 7L12.6 20.5zM7 17l-3 .6M7 17l-.6 3"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM5 19C2.5 16.5 6 9.5 10 6s8-4 9-1-2.5 10-6.5 13.5S6.5 20.5 5 19z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a2.5 2.5 0 1 0-2.5-2.5M3 13h15a2.5 2.5 0 1 1-2.5 2.5M3 17h7a2 2 0 1 1-2 2"/></symbol>
+  <symbol id="i-base" viewBox="0 0 24 24"><path d="M5 21V4M5 5h12l-3 4 3 4H5"/></symbol>
+  <symbol id="i-quake" viewBox="0 0 24 24"><path d="M2 12h4l2.5-7 4 14 3-10 1.5 3H22"/></symbol>
+  <symbol id="i-ticker" viewBox="0 0 24 24"><path d="M3 6h18M3 11h11M3 16h18M3 20h7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5V12l3 2"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
@@ -529,24 +628,16 @@ input::placeholder { color:#93a3b4; opacity:1; }
 </svg>
 
 <header id="brand"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h1>Magen</h1></header>
-<div id="header-tools">
-  <span id="clock"></span>
-  <select id="time-zone" data-news-zone aria-label="Time zone for all times">
-    <option value="America/New_York">New York time</option>
-    <option value="Asia/Jerusalem">Israel time</option>
-    <option value="device">Device time</option>
-  </select>
-  <a class="official-link oref-shortcut" id="oref-official" href="https://t.me/PikudHaOref_all" target="_blank" rel="noopener noreferrer" aria-label="Official alerts from Home Front Command">Official<span class="long"> alerts</span> <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-</div>
+<div id="header-tools"><span id="clock"></span></div>
 
 <!-- ALERT STATUS: one answer from every source; opens Alerts -->
 <button type="button" id="oref-banner" data-tone="unknown" aria-controls="alerts-panel" onclick="toggleAlerts()">
-  <svg class="icon status-mark" aria-hidden="true"><use id="oref-icon" href="#i-bell"/></svg>
+  <span class="status-mark" aria-hidden="true"><svg class="icon"><use id="oref-icon" href="#i-bell"/></svg></span>
   <span class="status-copy">
     <span class="status-title"><span id="oref-pulse" aria-hidden="true"></span><span id="oref-status">Checking alerts…</span></span>
     <span class="status-detail" id="oref-detail">Connecting to the alert sources.</span>
   </span>
-  <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+  <span id="live-dot" aria-hidden="true"></span>
 </button>
 <div id="oref-announce" class="sr-only" role="status"></div>
 
@@ -555,13 +646,24 @@ input::placeholder { color:#93a3b4; opacity:1; }
     <div id="map"></div>
     <iframe id="globe3d" title="3D map" hidden allow="fullscreen"></iframe>
   </div>
-  <button type="button" class="map-btn" id="event-zone-unlock" hidden onclick="unlockEventZone()"></button>
-  <div id="area-strip" role="group" aria-label="Areas"></div>
-  <div id="past-tag" hidden></div>
+  <div id="map-loading"><div class="scope" aria-hidden="true"></div><span>Loading the 3D map</span></div>
+  <div id="map-hud">
+    <button type="button" id="siren-card" hidden onclick="showPanel('alerts')"><span class="siren-badge" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-siren"/></svg></span><span><strong id="siren-title"></strong><span class="siren-where" id="siren-where"></span></span></button>
+    <div id="past-tag" hidden></div>
+    <button type="button" class="map-btn" id="event-zone-unlock" hidden onclick="unlockEventZone()"></button>
+    <div id="area-strip" role="group" aria-label="Areas"></div>
+    <button type="button" id="headline" hidden></button>
+  </div>
   <div id="map-tools">
-    <button type="button" class="map-btn" id="layers-open" data-panel="sidebar" onclick="toggleSidebar()"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Layers</button>
+    <button type="button" class="map-btn round" id="tl-show" aria-label="Show the timeline" title="Show the timeline" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></button>
+    <button type="button" class="map-btn compact" id="overlays-open" aria-label="Map overlays" aria-expanded="false" aria-controls="overlay-tray"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Overlays</span></button>
+    <button type="button" class="map-btn compact" id="layers-open" data-panel="sidebar" aria-label="Settings" onclick="toggleSidebar()"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg><span>Settings</span></button>
     <button type="button" class="map-btn round" aria-label="Show my location" title="Show my location" onclick="map.locate({setView:true,maxZoom:8})"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg></button>
     <button type="button" class="map-btn" id="globe3d-toggle" onclick="toggleGlobe3d()"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="globe3d-toggle-label">3D map</span></button>
+  </div>
+  <div id="overlay-tray" role="group" aria-label="Map overlays" hidden>
+    <div id="overlay-list"></div>
+    <button type="button" class="text-btn" onclick="showPanel('sidebar')">More layers and settings <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
   </div>
 
   <!-- ALERTS -->
@@ -569,8 +671,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
     <div class="panel-head"><h2 id="alerts-title">Alerts</h2><span class="panel-sub"></span>
       <button type="button" class="icon-btn" aria-label="Close alerts" onclick="showPanel(null)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="panel-body">
-      <a class="btn primary oref-shortcut" href="https://t.me/PikudHaOref_all" target="_blank" rel="noopener noreferrer">Open Home Front Command <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
-      <p class="hint" style="margin-top:10px">Magen can miss or delay alerts. Follow the official instructions for your area.</p>
+      <p class="hint">Magen can miss or delay alerts. Follow Home Front Command instructions for your area.</p>
       <h3>Latest official posts</h3>
       <p class="hint" id="official-notices-status" role="status">Connecting…</p>
       <div id="official-notice-list"></div>
@@ -641,9 +742,17 @@ input::placeholder { color:#93a3b4; opacity:1; }
 
   <!-- LAYERS -->
   <section class="panel" id="sidebar" aria-labelledby="layers-title" tabindex="-1">
-    <div class="panel-head"><h2 id="layers-title">Layers</h2><span class="panel-sub" id="layer-status"></span>
-      <button type="button" class="icon-btn" aria-label="Close layers" onclick="showPanel(null)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="panel-head"><h2 id="layers-title">Settings</h2><span class="panel-sub" id="layer-status"></span>
+      <button type="button" class="icon-btn" aria-label="Close settings" onclick="showPanel(null)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="panel-body" id="tab-layers">
+      <h3>Time</h3>
+      <label class="field"><span>Times are shown in</span>
+        <select id="time-zone" data-news-zone aria-label="Time zone for all times"><option value="America/New_York">New York time</option><option value="Asia/Jerusalem">Israel time</option><option value="device">Device time</option></select></label>
+
+      <h3>On the screen</h3>
+      <button type="button" class="sb-row" data-pref="timeline" role="switch"><span class="sb-row-name">Timeline<small>Sirens and reports from the last 24 hours</small></span><span class="switch"></span></button>
+      <button type="button" class="sb-row" data-pref="headlines" role="switch"><span class="sb-row-name">Headlines on the map</span><span class="switch"></span></button>
+
       <h3>Map</h3>
       <div class="segmented" role="group" aria-label="Map type">
         <button type="button" data-renderer="3d">3D map</button>
@@ -716,12 +825,13 @@ input::placeholder { color:#93a3b4; opacity:1; }
 
 <section id="timeline" aria-label="Timeline">
   <button type="button" class="icon-btn" id="tl-play" aria-label="Replay the last 24 hours"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-  <div class="tl-main">
-    <div class="tl-head"><b id="tl-when">Live</b><span id="tl-info">Loading…</span><span id="tl-key" aria-hidden="true"><i class="siren"></i>sirens<i></i>reports</span></div>
-    <div class="tl-track"><svg id="tl-bars" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="tl-range" min="0" max="288" step="1" value="288" aria-label="Time shown on the map, in Areas and in News"></div>
-    <div class="tl-ticks" aria-hidden="true"><span>24 h ago</span><span>12 h</span><span>Now</span></div>
+  <div class="tl-track">
+    <div class="tl-head"><b id="tl-when">Live</b><span id="tl-info">Loading…</span><span id="tl-key" aria-hidden="true"><i class="siren"></i>sirens<i></i>reports, 24 h</span></div>
+    <svg id="tl-bars" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input type="range" id="tl-range" min="0" max="288" step="1" value="288" aria-label="Time shown on the map, in Areas and in News. The line covers the last 24 hours.">
   </div>
   <button type="button" class="btn" id="tl-live" hidden>Live</button>
+  <button type="button" class="icon-btn" id="tl-hide" aria-label="Hide the timeline" title="Hide the timeline"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
 </section>
 
 <nav id="app-nav" aria-label="Main">
@@ -2515,7 +2625,10 @@ function renderAlertStatus() {
   banner.classList.toggle('alert-active', s.key === 'active');
   put('oref-status', s.title);
   put('oref-detail', s.detail);
-  document.getElementById('oref-icon').setAttribute('href', s.tone === 'danger' || s.tone === 'warn' ? '#i-warn' : '#i-bell');
+  document.getElementById('oref-icon').setAttribute('href', s.tone === 'danger' ? '#i-siren' : s.tone === 'warn' ? '#i-warn' : '#i-bell');
+  document.getElementById('live-dot').classList.toggle('on', state.mirror === 'ok' && state.official === 'ok');
+  document.body.classList.toggle('siren-now', s.key === 'active');
+  renderSirenCard(s, state);
   const word = {ok:'connected', down:'not available', pending:'connecting'};
   put('oref-conn', `Siren feed: ${word[state.mirror]}`);
   put('official-conn', `Official channel: ${word[state.official]}`);
@@ -2525,31 +2638,51 @@ function renderAlertStatus() {
   if ((s.tone === 'danger' || s.tone === 'warn') && currentPanel() !== 'alerts') navButton('alerts').classList.add('has-new');
   alertKey = s.key;
 }
+// On the map during a siren and for ten minutes after it. Like the alert line, it describes now.
+function renderSirenCard(s, state) {
+  const card = document.getElementById('siren-card'), now = Date.now() / 1000, show = ['active', 'siren', 'early'].includes(s.key);
+  card.hidden = !show;
+  if (!show) return;
+  const early = s.key === 'early';
+  const rows = early ? [] : s.key === 'active' ? state.live.filter(r => r.kind === 'siren') : state.history.filter(h => h.ts <= now + 60 && now - h.ts <= SIREN_WINDOW);
+  const areas = MagenAlertStatus.uniqueAreas(rows), region = areas.length > 2 ? sirenRegion(areas) : '';
+  const lead = early ? 'Sirens may follow' : region || MagenAlertStatus.areasText(areas) || 'Areas are not listed yet';
+  const rest = early ? 'Check your area.' : [areas.length > 2 && `${areas.length} areas: ${MagenAlertStatus.areasText(areas, 4)}`, s.note, 'Follow official instructions.'].filter(Boolean).join(' · ');
+  card.dataset.kind = early ? 'early' : 'siren';
+  card.firstElementChild.dataset.kind = card.dataset.kind;
+  card.firstElementChild.classList.toggle('live', s.key === 'active');
+  card.querySelector('use').setAttribute('href', early ? '#i-warn' : '#i-siren');
+  for (const [id, text] of [['siren-title', (MagenView.at === null ? '' : 'Now: ') + lead], ['siren-where', rest]]) { const node = document.getElementById(id); if (node.textContent !== text) node.textContent = text; }
+}
 function renderCivilNotices() {
   renderAlertStatus();
   const state = readAlerts();
-  const signature = JSON.stringify([state.official, selectedNewsZone, state.notices.map(r => [r.kind, r.url])]);
+  const signature = JSON.stringify([state.official, selectedNewsZone, state.notices.map(r => [r.kind, r.url, r.text])]);
   if (signature === officialNoticeSignature) return;
   officialNoticeSignature = signature;
   document.getElementById('official-notices-status').textContent =
     state.official === 'pending' ? 'Connecting…' :
-    state.official === 'down' ? 'Not available here. Open Home Front Command above.' :
+    state.official === 'down' ? 'Not available right now. Magen may miss alerts.' :
     !state.notices.length ? 'No posts in the last 30 minutes. This is not an all-clear.' :
     state.notices.some(r => r.kind === 'ended') ? 'A stand-down does not apply to every area. Check yours.' :
-    'Open a post to see its areas.';
+    'Tap a post to read it and see its areas.';
   const list = document.getElementById('official-notice-list');
-  const focusedUrl = list.contains(document.activeElement) ? document.activeElement.href : null;
-  const links = state.notices.map(row => {
-    const link = make('a', 'alert-row');
-    link.href = row.url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.dataset.kind = row.kind;
-    const what = make('span', 'what'), when = make('small');
+  const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.post));
+  const focused = list.contains(document.activeElement) ? document.activeElement.parentElement.dataset.post : null;
+  const rows = state.notices.map(row => {
+    const item = make('details', 'siren-item'); item.dataset.post = row.url; item.open = open.has(row.url);
+    const head = make('summary'), badge = make('span', 'siren-badge'), what = make('span', 'what'), when = make('small');
+    badge.dataset.kind = row.kind; badge.append(iconNode(row.kind === 'siren' ? 'siren' : row.kind === 'early' ? 'warn' : 'bell'));
     when.append(clockNode(row.published_at), ' · ', agoNode(row.published_at));
     what.append(make('strong', '', officialNoticeLabels[row.kind]), when);
-    link.append(make('span', 'mark'), what, iconNode('out'));
-    return link;
+    head.append(badge, what, iconNode('next'));
+    const text = typeof row.text === 'string' && row.text ? make('div', 'siren-areas post-text', row.text) : make('p', 'hint', 'The text of this post is not available right now.');
+    if (row.text) { text.dir = 'rtl'; text.lang = 'he'; }
+    item.append(head, text);
+    return item;
   });
-  list.replaceChildren(...links);
-  if (focusedUrl) links.find(a => a.href === focusedUrl)?.focus({preventScroll:true});
+  list.replaceChildren(...rows);
+  if (focused) rows.find(r => r.dataset.post === focused)?.firstElementChild.focus({preventScroll:true});
 }
 
 // Broad region from official area names, only to make a long list readable.
@@ -2571,7 +2704,8 @@ function renderSirenHistory() {
     else groups.push({ts: row.ts, areas: [...new Set(row.areas)]});
   }
   const stale = !sirenHistoryFresh();
-  const signature = JSON.stringify([alertFeed.historyState, stale && alertFeed.historyAt, selectedNewsZone, groups]);
+  const isRecent = group => Date.now() / 1000 - group.ts <= SIREN_WINDOW;
+  const signature = JSON.stringify([alertFeed.historyState, stale && alertFeed.historyAt, selectedNewsZone, groups, groups.filter(isRecent).length]);
   if (signature === sirenSignature) return;
   sirenSignature = signature;
   if (!groups.length) {
@@ -2589,7 +2723,8 @@ function renderSirenHistory() {
     const title = make('strong', '', sirenRegion(group.areas) || group.areas.slice(0, 2).join(', ') || 'Areas not listed'); title.dir = 'auto';
     when.append(clockNode(group.ts), ' · ', agoNode(group.ts), ` · ${group.areas.length} ${group.areas.length === 1 ? 'area' : 'areas'}`);
     what.append(title, when);
-    head.append(what, iconNode('next'));
+    const badge = make('span', isRecent(group) ? 'siren-badge live' : 'siren-badge'); badge.append(iconNode('siren'));
+    head.append(badge, what, iconNode('next'));
     const areas = make('div', 'siren-areas', group.areas.join(' · ')); areas.dir = 'rtl'; areas.lang = 'he';
     item.append(head, areas);
     return item;
@@ -2874,9 +3009,10 @@ setInterval(() => {
   if (pins !== globe3dLastPins) { globe3dLastPins = pins; globe3dPush(); }
 }, 60000);
 </script>
-<script src="dashboard-controls.js?v=bd26eb45fb43"></script>
+<script src="dashboard-controls.js?v=e2335d075cbb"></script>
 <script src="map-render-recovery.js?v=e3774eed40b7"></script>
 <script src="news-pin-bubbles.js?v=f4365e9fc9bd"></script>
 <script src="war-room.js?v=025aeed264c7"></script>
+<script src="overlays.js?v=b034d50e4da8"></script>
 </body>
 </html>

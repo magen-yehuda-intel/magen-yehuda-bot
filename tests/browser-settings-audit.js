@@ -8,7 +8,7 @@
   check('every layer switch reports its real state',[...document.querySelectorAll('.sb-row[data-layer]')].every(x=>x.getAttribute('aria-checked')===String(!!activeState[x.dataset.layer])));
   check('every layer is reachable from the panel',Object.keys(activeState).every(k=>document.querySelector(`.sb-row[data-layer="${k}"]`)||['aircraft','fires'].includes(k)));
   showIranOnly();check('Iran-only excludes Gulf energy',activeState.energy&&!activeState.gulfenergy);check('static preset opens visible 2D',$('globe3d').hidden);
-  clearAllLayers();check('Clear removes every map layer',Object.values(activeState).every(x=>!x));check('Official alert shortcut remains available',document.querySelector('a.oref-shortcut').href==='https://t.me/PikudHaOref_all');
+  clearAllLayers();check('Clear removes every map layer',Object.values(activeState).every(x=>!x));check('the alert line stays when every layer is off',$('oref-banner').offsetHeight>=44);
   showAllLayers();check('Show All enables every layer',Object.values(activeState).every(Boolean));
   showUSOnly();check('US preset excludes Iran sublayers',activeState.military&&!activeState.nuclear&&!activeState.energy&&!activeState.gulfenergy);
   resetConfig();check('Reset clears all Iran sublayers',['nuclear','missiles','naval','ad','airbases','irgc','energy','gulfenergy','sam'].every(k=>!activeState[k]));check('Reset returns to 3D',!$('globe3d').hidden);

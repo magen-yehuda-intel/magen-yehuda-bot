@@ -16,10 +16,10 @@
     return [...groups.values()].map(({keys,...g})=>g);
   }
   function countLabel(name,n){return name.slice(0,40)+(n>1?' · '+n:'');}
-  // A country's name tag carries its count, so its pin needs no second tag.
-  function pinLabel(g,named){return named.includes(g.label)?'':countLabel(g.label,g.events.length);}
-  function createPins(events,{labels=true,maxPins=12,named=[]}={}){
-    return groupEvents(events).slice(0,maxPins).map(g=>({type:'pin',clientId:g.clientId,latitude:g.lat,longitude:g.lon,color:'amber',label:labels?pinLabel(g,named):''}));
+  // freshAfter: a place whose newest report is later than this gets a moving ping.
+  function createPins(events,{labels=true,maxPins=12,freshAfter=Infinity}={}){
+    return groupEvents(events).slice(0,maxPins).map(g=>({type:'pin',clientId:g.clientId,latitude:g.lat,longitude:g.lon,color:'amber',label:labels?countLabel(g.label,g.events.length):'',
+      ...((g.events[0].ts||g.events[0].timestamp||0)>freshAfter?{effect:'ping'}:{})}));
   }
   function validNewsLink(value){try{const u=new URL(String(value));return ['https:','http:'].includes(u.protocol)?u.href:null;}catch(_){return null;}}
   return {countLabel,placeName,located,pinId,storyKey,groupEvents,createPins,validNewsLink};
