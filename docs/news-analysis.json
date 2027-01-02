@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T14:00:05.813920+00:00",
+  "generated_at": "2027-01-02T14:30:05.716407+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -8,6 +8,22 @@
     "fcdo": true
   },
   "articles": [
+    {
+      "ts": 1798899138,
+      "src": "New York Post",
+      "text": "4 US embassies attacked across Middle East in retaliation against strikes on Iran: officials",
+      "link": "https://nypost.com/2027/01/02/world-news/us-embassies-attacked-across-middle-east-in-retaliation-against-strikes-on-iran-officials",
+      "topic": "civil",
+      "kind": "reported"
+    },
+    {
+      "ts": 1798898591,
+      "src": "Al Jazeera",
+      "text": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+      "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss",
+      "topic": "civil",
+      "kind": "reported"
+    },
     {
       "ts": 1798894987,
       "src": "Jerusalem Post",
@@ -107,40 +123,30 @@
   ],
   "briefs": {
     "0.5": {
-      "mode": "empty",
-      "count": 0,
-      "notes": [],
-      "takeaway": {
-        "en": "See the linked reports for the latest public information in this window.",
-        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
-      },
-      "window": "30 min"
-    },
-    "2": {
       "mode": "generated",
-      "count": 1,
+      "count": 2,
       "notes": [
         {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
           "refs": [
             {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
+              "src": "Al Jazeera",
+              "ts": 1798898591,
+              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
             }
           ]
         }
       ],
       "takeaway": {
-        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
-        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
       },
-      "window": "2h"
+      "window": "30 min"
     },
-    "6": {
+    "2": {
       "mode": "generated",
-      "count": 2,
+      "count": 3,
       "notes": [
         {
           "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
@@ -154,13 +160,46 @@
           ]
         },
         {
-          "en": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
-          "he": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798898591,
+              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
+            }
+          ]
+        }
+      ],
+      "takeaway": {
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
+      },
+      "window": "2h"
+    },
+    "6": {
+      "mode": "generated",
+      "count": 4,
+      "notes": [
+        {
+          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
+          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
           "refs": [
             {
               "src": "Jerusalem Post",
-              "ts": 1798880868,
-              "link": "https://www.jpost.com/middle-east/article-920103"
+              "ts": 1798894987,
+              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
+            }
+          ]
+        },
+        {
+          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798898591,
+              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
             }
           ]
         }
@@ -173,7 +212,7 @@
     },
     "24": {
       "mode": "generated",
-      "count": 8,
+      "count": 10,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -217,7 +256,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 12,
+      "count": 14,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -262,7 +301,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T13:30:06.417906+00:00",
+    "since": "2027-01-02T14:00:05.813920+00:00",
     "items": []
   }
 }
