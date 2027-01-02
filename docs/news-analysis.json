@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T08:30:05.177536+00:00",
+  "generated_at": "2027-01-02T09:00:06.981989+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -102,14 +102,6 @@
       "text": "Ramat Gan, Herzliya open public bomb shelters for weekend despite unchanged IDF directives",
       "link": "https://www.jpost.com/israel-news/defense-news/article-919929",
       "topic": "civil",
-      "kind": "reported"
-    },
-    {
-      "ts": 1798706361,
-      "src": "Al Jazeera",
-      "text": "Oil prices spike after reports Trump considering new strikes on Iran",
-      "link": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
-      "topic": "policy",
       "kind": "reported"
     }
   ],
@@ -214,7 +206,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 13,
+      "count": 12,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -259,7 +251,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T08:00:06.025956+00:00",
+    "since": "2027-01-02T08:30:05.177536+00:00",
     "items": []
   }
 }
