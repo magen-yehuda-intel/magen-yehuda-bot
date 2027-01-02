@@ -7,7 +7,7 @@
   const countryNames = ['Iran','Israel','Lebanon','Syria','Iraq','Jordan','Saudi Arabia','United Arab Emirates','Yemen','Oman','Kuwait','Qatar'];
   const defaults = Object.fromEntries(Object.keys(activeState).map(k => [k, ['borders','osint','sirens'].includes(k)]));
   const MAX_MARKS = 24, MAX_SIREN_PINS = 4;  // the globe draws at most 24 marks
-  const extras = {satellites:false, wind:false};  // extra layers only the 3D map has
+  const extras = {satellites:false, wind:false, 'weather-satellite':false};  // extra layers only the 3D map has
   let density = 'sparse', globeSites = false, batch = false, lastAck = null, readyTimer, noticeTimer;
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem('centcom-config') || 'null'); } catch (_) {}
@@ -164,6 +164,8 @@
     else if (activeState.osint) annotations.push(...globe3dPins(feedEvents, Date.now()/1000));
     const view = {layers:enabled, map:$('globe3d-map').value, style:$('globe3d-style').value, annotations:annotations.slice(0, MAX_MARKS),
       detection:{enabled:density !== 'off', densityPct:density === 'balanced' ? 50 : 25, allocationStrategy:'elastic'}};
+    // The globe's default cloud images cover North America only, and its default filter hides most cloud here.
+    if (extras['weather-satellite']) view.layerOptions = {'weather-satellite':{product:'clouds', infrared:'soft'}};
     const area = MagenSituation.AREAS.find(a => a.id === MagenView.area);
     if (includeCamera) view.camera = !selectedEventZone && area ? {lat:area.lat,lon:area.lon,altitude_m:area.altitude,heading_deg:0,pitch_deg:-90} : selectedEventZone ? {lat:selectedEventZone.lat,lon:selectedEventZone.lon,altitude_m:selectedEventZone.altitude,heading_deg:0,pitch_deg:-90} : {lat:30.5,lon:47,altitude_m:3800000,heading_deg:0,pitch_deg:-90};
     return view;

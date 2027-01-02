@@ -75,6 +75,7 @@
     ['Aircraft', 'plane', layer('aircraft')],
     ['Satellites', 'orbit', extra('satellites')],
     ['Wind', 'wind', extra('wind')],
+    ['Clouds', 'cloud', extra('weather-satellite')],
     ['Military sites', 'base', extra('sites')],
     ['Earthquakes', 'quake', layer('seismic')],
     ['Headlines', 'ticker', {on:() => prefs.headlines, flip:() => setPref('headlines', !prefs.headlines)}],
