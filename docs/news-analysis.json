@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T08:00:06.025956+00:00",
+  "generated_at": "2027-01-02T08:30:05.177536+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -170,7 +170,7 @@
     },
     "24": {
       "mode": "generated",
-      "count": 7,
+      "count": 6,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -259,7 +259,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T07:30:05.823948+00:00",
+    "since": "2027-01-02T08:00:06.025956+00:00",
     "items": []
   }
 }
