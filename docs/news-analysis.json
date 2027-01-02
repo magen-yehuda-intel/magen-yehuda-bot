@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T09:30:06.081718+00:00",
+  "generated_at": "2027-01-02T10:00:05.894160+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -8,6 +8,14 @@
     "fcdo": true
   },
   "articles": [
+    {
+      "ts": 1798880868,
+      "src": "Jerusalem Post",
+      "text": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+      "link": "https://www.jpost.com/middle-east/article-920103",
+      "topic": "civil",
+      "kind": "reported"
+    },
     {
       "ts": 1798873553,
       "src": "Jerusalem Post",
@@ -95,14 +103,6 @@
       "link": "https://www.jpost.com/israel-news/defense-news/article-919960",
       "topic": "policy",
       "kind": "reported"
-    },
-    {
-      "ts": 1798710205,
-      "src": "Jerusalem Post",
-      "text": "Ramat Gan, Herzliya open public bomb shelters for weekend despite unchanged IDF directives",
-      "link": "https://www.jpost.com/israel-news/defense-news/article-919929",
-      "topic": "civil",
-      "kind": "reported"
     }
   ],
   "briefs": {
@@ -117,19 +117,42 @@
       "window": "30 min"
     },
     "2": {
-      "mode": "empty",
-      "count": 0,
-      "notes": [],
+      "mode": "generated",
+      "count": 1,
+      "notes": [
+        {
+          "en": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+          "he": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798880868,
+              "link": "https://www.jpost.com/middle-east/article-920103"
+            }
+          ]
+        }
+      ],
       "takeaway": {
-        "en": "See the linked reports for the latest public information in this window.",
-        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
       },
       "window": "2h"
     },
     "6": {
       "mode": "generated",
-      "count": 1,
+      "count": 2,
       "notes": [
+        {
+          "en": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+          "he": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798880868,
+              "link": "https://www.jpost.com/middle-east/article-920103"
+            }
+          ]
+        },
         {
           "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
@@ -143,14 +166,14 @@
         }
       ],
       "takeaway": {
-        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
-        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
+        "en": "Check the linked civilian guidance or advisories for what actually changed; precautions do not confirm further action.",
+        "he": "בדקו בהנחיות או בהודעות שבקישורים מה השתנה בפועל. צעדי זהירות אינם אישור לפעולה נוספת."
       },
       "window": "6h"
     },
     "24": {
       "mode": "generated",
-      "count": 6,
+      "count": 7,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -164,17 +187,6 @@
           ]
         },
         {
-          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
-          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
-          "refs": [
-            {
-              "src": "Axios",
-              "ts": 1798836709,
-              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
-            }
-          ]
-        },
-        {
           "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "refs": [
@@ -182,6 +194,17 @@
               "src": "Jerusalem Post",
               "ts": 1798873553,
               "link": "https://www.jpost.com/middle-east/article-920092"
+            }
+          ]
+        },
+        {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
             }
           ]
         }
@@ -208,13 +231,13 @@
           ]
         },
         {
-          "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
-          "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
           "refs": [
             {
-              "src": "Al Jazeera",
-              "ts": 1798790839,
-              "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
             }
           ]
         },
@@ -239,7 +262,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T09:00:06.981989+00:00",
+    "since": "2027-01-02T09:30:06.081718+00:00",
     "items": []
   }
 }
