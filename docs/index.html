@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script src="alert-status.js?v=3d62a7b2faa5"></script>
+<script src="alert-status.js?v=7392cc666959"></script>
 <script src="news-pin-model.js?v=ed3ced58caf9"></script>
 <script src="news-desk.js?v=7ebc7b721bc9"></script>
 <script src="situation.js?v=5d698bfa5ce3"></script>
@@ -768,7 +768,7 @@ input::placeholder { color:#93a3b4; opacity:1; }
       <button type="button" class="sb-row" data-layer="sirens" role="switch"><span class="sb-row-name">Siren locations<small>The number is for the last 10 minutes, now</small></span><span class="sb-row-count" id="cnt-sirens"></span><span class="switch"></span></button>
       <label class="sb-row has-select"><span class="sb-row-name">Aircraft</span><span class="sb-row-count" id="cnt-aircraft" data-only="2d"></span>
         <select id="aircraft-mode"><option value="0">Off</option><option value="1">All</option><option value="2">Military</option><option value="3">Civilian</option></select></label>
-      <button type="button" class="sb-row" data-layer="ships" role="switch"><span class="sb-row-name">Ships<small data-only="3d">Live positions</small><small data-only="2d">Estimated fleet positions, not live</small></span><span class="sb-row-count" id="cnt-ships" data-only="2d"></span><span class="switch"></span></button>
+      <button type="button" class="sb-row" data-layer="ships" role="switch"><span class="sb-row-name">Ships<small data-only="3d">Live positions, only while the ship source is working</small><small data-only="2d">Estimated fleet positions, not live</small></span><span class="sb-row-count" id="cnt-ships" data-only="2d"></span><span class="switch"></span></button>
       <label class="sb-row has-select"><span class="sb-row-name">Fires</span><span class="sb-row-count" id="cnt-fires" data-only="2d"></span>
         <select id="fire-mode"><option value="0">Off</option><option value="1">Last hour</option><option value="2">1–3 h ago</option><option value="3">3–6 h ago</option><option value="4">Last 6 h</option></select></label>
       <button type="button" class="sb-row" data-layer="seismic" role="switch"><span class="sb-row-name">Earthquakes</span><span class="sb-row-count" id="cnt-seismic" data-only="2d"></span><span class="switch"></span></button>
@@ -2561,7 +2561,7 @@ setInterval(() => {
 // PIKUD HAOREF LIVE POLLING
 // ═══════════════════════════════════════════════════════════
 const SIREN_WINDOW = 600;  // siren places stay on the map this long
-const alertFeed = {mirror:'pending', mirrorAt:0, live:[], seen:null, history:[], historyState:'pending', fullAt:0, historyAt:0, historyFrom:0};
+const alertFeed = {mirror:'pending', mirrorAt:0, live:[], seen:null, history:[], other:[], historyState:'pending', fullAt:0, historyAt:0, historyFrom:0};
 // historyAt: last good read. historyFrom: where the list begins when the server had to cut it.
 function sirenHistoryFresh() { return Date.now() - alertFeed.historyAt < 90000; }
 function orefNoticeKind(alert) {
@@ -2575,7 +2575,11 @@ function orefNoticeKind(alert) {
   const negative = /(?:לא\s+צפויות|בוטל[הו]?|הסתיימה)/u;
   if (!negative.test(text) && (affirmative.test(title.trim()) || affirmative.test(desc.trim()))) return 'early';
   if (/(?:ניתן לצאת|האירוע הסתיים|יכולים לצאת)/u.test(text)) return 'standdown';
-  return /^[0-7]$/.test(cat) ? 'siren' : 'notice';
+  if (!/^[0-7]$/.test(cat)) return 'notice';
+  // By name, because the two siren sources number these differently.
+  if (/^חדירת מחבלים/u.test(title.trim())) return 'infiltration';
+  if (/^רעידת אדמה/u.test(title.trim())) return 'quake';
+  return 'siren';
 }
 function orefDataIsFresh(data, nowMs) {
   if (!data || !Array.isArray(data.alerts)) return false;
@@ -2589,7 +2593,7 @@ function normalizeCivilNotices(data, now) {
   if (!data || data.source !== 'pikud-haoref-telegram' || data.status !== 'available' ||
       !Number.isSafeInteger(data.checked_at) || now-data.checked_at < 0 || now-data.checked_at > 35 ||
       !Array.isArray(data.notices) || data.notices.length > 30) return {status:'unavailable',notices:[]};
-  const acceptable = data.notices.filter(r => r && ['early','siren','ended'].includes(r.kind) &&
+  const acceptable = data.notices.filter(r => r && ['early','siren','infiltration','quake','ended'].includes(r.kind) &&
     Number.isSafeInteger(r.published_at) && now-r.published_at >= 0 && now-r.published_at <= 1800 &&
     typeof r.url === 'string' && /^https:\/\/t\.me\/PikudHaOref_all\/[1-9][0-9]{0,11}$/.test(r.url));
   const seen = new Set();
@@ -2600,7 +2604,7 @@ function normalizeCivilNotices(data, now) {
   });
   return {status:'available',notices};
 }
-const officialNoticeLabels = {early:'Early warning', siren:'Siren report', ended:'Stand-down for some areas'};
+const officialNoticeLabels = {early:'Early warning', siren:'Siren report', infiltration:'Infiltration alert', quake:'Earthquake alert', ended:'Stand-down for some areas'};
 let officialNoticeData = null;
 let officialNoticeAsked = false;
 let officialNoticeBusy = false;
@@ -2613,7 +2617,7 @@ function readAlerts() {
   const mirror = alertFeed.mirror === 'ok' && Date.now() - alertFeed.mirrorAt > 45000 ? 'down' : alertFeed.mirror;
   return {now, mirror, live: mirror === 'ok' ? alertFeed.live : [], notices: posts.notices,
     official: posts.status === 'available' ? 'ok' : officialNoticeAsked ? 'down' : 'pending',
-    history: alertFeed.seen ? [alertFeed.seen, ...alertFeed.history] : alertFeed.history};
+    other: alertFeed.other, history: alertFeed.seen ? [alertFeed.seen, ...alertFeed.history] : alertFeed.history};
 }
 function renderAlertStatus() {
   const state = readAlerts();
@@ -2622,12 +2626,12 @@ function renderAlertStatus() {
   const put = (id, text) => { const node = document.getElementById(id); if (node.textContent !== text) node.textContent = text; };
   const banner = document.getElementById('oref-banner');
   banner.dataset.tone = s.tone;
-  banner.classList.toggle('alert-active', s.key === 'active');
+  banner.classList.toggle('alert-active', s.key === 'active' || s.live === true);
   put('oref-status', s.title);
   put('oref-detail', s.detail);
-  document.getElementById('oref-icon').setAttribute('href', s.tone === 'danger' ? '#i-siren' : s.tone === 'warn' ? '#i-warn' : '#i-bell');
+  document.getElementById('oref-icon').setAttribute('href', s.key === 'quake' ? '#i-quake' : s.key === 'infiltration' ? '#i-warn' : s.tone === 'danger' ? '#i-siren' : s.tone === 'warn' ? '#i-warn' : '#i-bell');
   document.getElementById('live-dot').classList.toggle('on', state.mirror === 'ok' && state.official === 'ok');
-  document.body.classList.toggle('siren-now', s.key === 'active');
+  document.body.classList.toggle('siren-now', s.key === 'active' || s.live === true);
   renderSirenCard(s, state);
   const word = {ok:'connected', down:'not available', pending:'connecting'};
   put('oref-conn', `Siren feed: ${word[state.mirror]}`);
@@ -2640,18 +2644,18 @@ function renderAlertStatus() {
 }
 // On the map during a siren and for ten minutes after it. Like the alert line, it describes now.
 function renderSirenCard(s, state) {
-  const card = document.getElementById('siren-card'), now = Date.now() / 1000, show = ['active', 'siren', 'early'].includes(s.key);
+  const card = document.getElementById('siren-card'), now = Date.now() / 1000, show = ['active', 'siren', 'early', 'infiltration', 'quake'].includes(s.key);
   card.hidden = !show;
   if (!show) return;
   const early = s.key === 'early';
   const rows = early ? [] : s.key === 'active' ? state.live.filter(r => r.kind === 'siren') : state.history.filter(h => h.ts <= now + 60 && now - h.ts <= SIREN_WINDOW);
-  const areas = MagenAlertStatus.uniqueAreas(rows), region = areas.length > 2 ? sirenRegion(areas) : '';
+  const areas = s.areas || MagenAlertStatus.uniqueAreas(rows), region = areas.length > 2 ? sirenRegion(areas) : '';
   const lead = early ? 'Sirens may follow' : region || MagenAlertStatus.areasText(areas) || 'Areas are not listed yet';
   const rest = early ? 'Check your area.' : [areas.length > 2 && `${areas.length} areas: ${MagenAlertStatus.areasText(areas, 4)}`, s.note, 'Follow official instructions.'].filter(Boolean).join(' · ');
   card.dataset.kind = early ? 'early' : 'siren';
   card.firstElementChild.dataset.kind = card.dataset.kind;
-  card.firstElementChild.classList.toggle('live', s.key === 'active');
-  card.querySelector('use').setAttribute('href', early ? '#i-warn' : '#i-siren');
+  card.firstElementChild.classList.toggle('live', s.key === 'active' || s.live === true);
+  card.querySelector('use').setAttribute('href', s.key === 'quake' ? '#i-quake' : early || s.key === 'infiltration' ? '#i-warn' : '#i-siren');
   for (const [id, text] of [['siren-title', (MagenView.at === null ? '' : 'Now: ') + lead], ['siren-where', rest]]) { const node = document.getElementById(id); if (node.textContent !== text) node.textContent = text; }
 }
 function renderCivilNotices() {
@@ -2674,7 +2678,7 @@ function renderCivilNotices() {
     // Keyed by kind, so a new post does not close the ones being read.
     const item = make('details', 'siren-item'), posts = postsOf(row); item.dataset.post = row.kind; item.open = open.has(row.kind);
     const head = make('summary'), badge = make('span', 'siren-badge'), what = make('span', 'what'), when = make('small');
-    badge.dataset.kind = row.kind; badge.append(iconNode(row.kind === 'siren' ? 'siren' : row.kind === 'early' ? 'warn' : 'bell'));
+    badge.dataset.kind = row.kind; badge.append(iconNode({siren:'siren', early:'warn', infiltration:'warn', quake:'quake'}[row.kind] || 'bell'));
     when.append(clockNode(row.published_at), ' · ', agoNode(row.published_at), posts.length > 1 ? ` · ${posts.length} posts` : '');
     what.append(make('strong', '', officialNoticeLabels[row.kind]), when);
     head.append(badge, what, iconNode('next'));
@@ -2747,11 +2751,13 @@ async function pollSirenHistory() {
     const data = await response.json();
     if (!Array.isArray(data.alerts)) throw new Error('Unexpected history');
     const rows = data.alerts
-      .filter(a => a && Number.isFinite(a.ts) && orefNoticeKind(a) === 'siren')
-      .map(a => ({ts: Math.round(a.ts), areas: (Array.isArray(a.areas) ? a.areas : []).filter(x => typeof x === 'string' && x)}));
+      .filter(a => a && Number.isFinite(a.ts))
+      .map(a => ({kind: orefNoticeKind(a), ts: Math.round(a.ts), areas: (Array.isArray(a.areas) ? a.areas : []).filter(x => typeof x === 'string' && x)}));
     const oldest = Date.now() / 1000 - 86400, known = new Map();
-    for (const row of [...(full ? [] : alertFeed.history), ...rows]) if (row.ts >= oldest) known.set(`${row.ts}|${row.areas.join()}`, row);
-    alertFeed.history = [...known.values()].sort((a, b) => b.ts - a.ts);
+    for (const row of [...(full ? [] : [...alertFeed.history, ...alertFeed.other]), ...rows]) if (row.ts >= oldest) known.set(`${row.kind}|${row.ts}|${row.areas.join()}`, row);
+    const all = [...known.values()].sort((a, b) => b.ts - a.ts);
+    alertFeed.history = all.filter(r => r.kind === 'siren');
+    alertFeed.other = all.filter(r => r.kind === 'infiltration' || r.kind === 'quake');
     if (full) {
       alertFeed.fullAt = Date.now();
       alertFeed.historyFrom = data.alerts.length >= 500 ? Math.min(...data.alerts.map(a => Number(a?.ts) || Infinity)) : 0;

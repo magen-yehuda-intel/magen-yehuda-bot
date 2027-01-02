@@ -44,6 +44,9 @@ for (const page of pages) {
     assert.equal(category({...early,cat:10}),'early');
     assert.equal(category({...early,title:'עדכון: ניתן לצאת מהמרחב המוגן'}),'early');
     assert.equal(category(siren),'siren');
+    assert.equal(category({cat:'2',title:'חדירת מחבלים'}),'infiltration');
+    assert.equal(category({cat:'3',title:'רעידת אדמה'}),'quake');
+    assert.equal(category({cat:'5',title:'חדירת כלי טיס עוין'}),'siren');
     assert.equal(category(ended),'standdown');
     assert.equal(category({cat:10,title:'פיקוד העורף',desc:'יש לפעול לפי ההנחיות'}),'notice');
     assert.equal(category({cat:10,title:'פיקוד העורף',desc:'בדקות הקרובות לא צפויות להתקבל התרעות'}),'notice');
