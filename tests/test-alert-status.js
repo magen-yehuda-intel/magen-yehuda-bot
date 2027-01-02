@@ -76,3 +76,24 @@ test('a wide attack is described by count and region, not two arbitrary towns', 
   assert.match(summarize({...ok, region: () => '', history: [{ts: now - 60, areas}]}).detail, /חיפה/);
   assert.match(summarize({...ok, region: () => 'North', history: [{ts: now - 60, areas: ['חיפה']}]}).detail, /חיפה/);
 });
+
+test('an earthquake or infiltration is never called a siren', () => {
+  const quake = summarize({...ok, live: [{kind: 'quake', areas: ['אילת']}]});
+  assert.deepEqual([quake.key, quake.tone, quake.title, quake.live], ['quake', 'danger', 'Earthquake alert now', true]);
+  const posted = summarize({...ok, notices: [notice('infiltration', 120)]});
+  assert.deepEqual([posted.key, posted.title], ['infiltration', 'Infiltration alert 2 min ago']);
+  const stored = summarize({...ok, other: [{ts: now - 60, areas: ['תקוע'], kind: 'infiltration'}]});
+  assert.match(stored.detail, /תקוע/);
+  for (const s of [quake, posted, stored]) assert.doesNotMatch(s.title + s.detail, /siren/i);
+  assert.equal(summarize({...ok, notices: [notice('quake', 900)]}).title, 'Last alert 15 min ago');
+});
+
+test('when both happen, the running or newer one leads and the other is still named', () => {
+  const running = summarize({...ok, live: [{kind: 'siren', areas: ['חיפה']}, {kind: 'quake', areas: []}]});
+  assert.equal(running.key, 'active'); assert.match(running.detail, /Earthquake alert now/);
+  const newer = summarize({...ok, notices: [notice('quake', 60), notice('siren', 240)]});
+  assert.equal(newer.key, 'quake'); assert.match(newer.detail, /Sirens reported 4 min ago/);
+  const older = summarize({...ok, notices: [notice('siren', 60), notice('infiltration', 240)]});
+  assert.equal(older.key, 'siren'); assert.match(older.detail, /Infiltration alert 4 min ago/);
+  assert.match(summarize({...ok, notices: [notice('infiltration', 240), notice('ended', 30)]}).detail, /some areas only/);
+});

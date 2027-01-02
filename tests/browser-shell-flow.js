@@ -373,6 +373,16 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
       assert.deepEqual(await p.evaluate(layout), CLEAN); await shot(p, `alerts-${size.width}`);
       assert.deepEqual(p.problems, []); await p.context().close();
     });
+    for (const [title, cat, label] of [['רעידת אדמה', '3', 'Earthquake alert'], ['חדירת מחבלים', '2', 'Infiltration alert']]) await check(`${label} is shown as itself, never as a siren`, async () => {
+      const p = await open(browser, {...phone, alerts:{...room(), history:() => [], mirror:[{cat, title, data:['אילת']}], official:n => [{...post(cat === '3' ? 'quake' : 'infiltration', n - 30, 9), posts:[{published_at:n - 30, text:title}]}]}});
+      await nav(p, 'map').click();
+      await p.waitForFunction(x => document.getElementById('oref-status').textContent === x, `${label} now`, {timeout:14000});
+      assert.match(await text(p, '#siren-card'), /אילת/); assert.doesNotMatch(await text(p, '#siren-card') + await text(p, '#oref-banner'), /siren/i);
+      assert.equal(await p.evaluate(() => globe3dView(false).annotations.filter(a => a.effect === 'siren').length), 0, 'no siren pin');
+      await p.waitForTimeout(600); assert.deepEqual(await p.evaluate(layout), CLEAN); await shot(p, cat === '3' ? 'quake-390' : 'infiltration-390');
+      await p.locator('#siren-card').click(); assert.match(await text(p, '#official-notice-list summary'), new RegExp(label));
+      assert.deepEqual(p.problems, []); await p.context().close();
+    });
     await check('overlays: switches, headlines and a timeline that hides', async () => {
       const p = await open(browser, {...phone, alerts:room()});
       await p.waitForFunction(() => feedEvents.length === 6 && window._lastGlobeAck?.ok, null, {timeout:45000});

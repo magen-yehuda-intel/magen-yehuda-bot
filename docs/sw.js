@@ -1,5 +1,5 @@
 // Magen Yehuda Intel — network-first for pages and data.
-const CACHE_NAME = 'myi-v9';
+const CACHE_NAME = 'myi-v10';
 const SHELL_URLS = [
   '/magen-yehuda-bot/',
   '/magen-yehuda-bot/index.html',

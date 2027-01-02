@@ -10,6 +10,9 @@
   const OFFICIAL = 'Follow official instructions.';
   const UNLISTED = `Areas are not listed yet. ${OFFICIAL}`;
 
+  // Each needs different action (an earthquake means going outside), so neither is ever called a siren.
+  const OTHER = {infiltration:'Infiltration alert', quake:'Earthquake alert'};
+
   function ago(seconds) {
     const s = Math.max(0, seconds);
     if (s < 60) return 'just now';
@@ -40,24 +43,41 @@
   /**
    * mirror: 'pending' | 'ok' | 'down'      live: [{kind, areas}] from the siren mirror
    * official: 'pending' | 'ok' | 'down'    notices: [{kind, published_at}] from Home Front Command's channel
-   * history: [{ts, areas}] recorded sirens
+   * history: [{ts, areas}] recorded sirens; other: [{ts, areas, kind}] recorded infiltrations and earthquakes
    * An empty source or a stand-down never produces an all-clear.
    */
-  function summarize({mirror = 'pending', live = [], official = 'pending', notices = [], history = [], region = null, now}) {
-    const active = live.filter(r => r.kind === 'siren');
-    if (active.length) {
-      return {key: 'active', tone: 'danger', title: 'Sirens active now',
-        detail: describe(uniqueAreas(active), region) || UNLISTED};
-    }
+  function summarize({mirror = 'pending', live = [], official = 'pending', notices = [], history = [], other = [], region = null, now}) {
     const at = (kind) => notices.filter(n => n.kind === kind).map(n => ({at: n.published_at}));
     const siren = newest([...at('siren'), ...history.map(h => ({at: h.ts}))], now);
     const early = live.some(r => r.kind === 'early') ? {at: now, live: true} : newest(at('early'), now);
     const ended = newest(at('ended'), now);
-
-    if (siren && now - siren.at <= FRESH) {
+    const others = Object.keys(OTHER).map(kind => {
+      const rows = live.filter(r => r.kind === kind);
+      const last = rows.length ? {at: now} : newest([...at(kind), ...other.filter(h => h.kind === kind).map(h => ({at: h.ts}))], now);
+      return last && {...last, kind, live: rows.length > 0,
+        areas: uniqueAreas(rows.length ? rows : other.filter(h => h.kind === kind && h.ts <= now + 60 && now - h.ts <= FRESH))};
+    }).filter(Boolean).sort((a, b) => b.live - a.live || b.at - a.at);
+    const freshOthers = others.filter(o => now - o.at <= FRESH);
+    const named = o => `${OTHER[o.kind]} ${o.live ? 'now' : ago(now - o.at)}`;
+    const alsoOther = freshOthers.map(o => `${named(o)}.`).join(' ');
+    const active = live.filter(r => r.kind === 'siren');
+    if (active.length) {
+      return {key: 'active', tone: 'danger', note: alsoOther, title: 'Sirens active now',
+        detail: [describe(uniqueAreas(active), region), alsoOther].filter(Boolean).join(' · ') || UNLISTED};
+    }
+    const freshSiren = siren && now - siren.at <= FRESH;
+    const lead = freshOthers[0];
+    if (lead && (lead.live || !freshSiren || lead.at > siren.at)) {
+      const note = [freshSiren && `Sirens reported ${ago(now - siren.at)}.`, ...freshOthers.slice(1).map(o => `${named(o)}.`),
+        early && early.at > lead.at && 'A newer early warning is out.',
+        ended && ended.at > lead.at && 'Stand-down for some areas only. Check yours.'].filter(Boolean).join(' ');
+      return {key: lead.kind, tone: 'danger', live: lead.live, areas: lead.areas, note, title: named(lead),
+        detail: [describe(lead.areas, region), note].filter(Boolean).join(' · ') || UNLISTED};
+    }
+    if (freshSiren) {
       const areas = describe(uniqueAreas(history.filter(h => h.ts <= now + 60 && now - h.ts <= FRESH)), region);
-      const extra = early && early.at > siren.at ? 'A newer early warning is out.'
-        : ended && ended.at > siren.at ? 'Stand-down for some areas only. Check yours.' : '';
+      const extra = [alsoOther, early && early.at > siren.at ? 'A newer early warning is out.'
+        : ended && ended.at > siren.at ? 'Stand-down for some areas only. Check yours.' : ''].filter(Boolean).join(' ');
       return {key: 'siren', tone: 'danger', note: extra, title: `Sirens reported ${ago(now - siren.at)}`,
         detail: [areas, extra].filter(Boolean).join(' · ') || UNLISTED};
     }
@@ -68,7 +88,7 @@
     if (live.some(r => r.kind === 'notice')) {
       return {key: 'notice', tone: 'recent', title: 'Home Front Command notice', detail: OFFICIAL};
     }
-    const last = [siren, early].filter(Boolean).sort((a, b) => b.at - a.at)[0];
+    const last = [siren, early, ...others].filter(Boolean).sort((a, b) => b.at - a.at)[0];
     if (last) {
       return {key: 'recent', tone: 'recent', title: `Last alert ${ago(now - last.at)}`, detail: 'Not an all-clear.'};
     }
