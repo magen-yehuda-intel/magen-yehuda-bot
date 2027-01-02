@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T10:30:05.521371+00:00",
+  "generated_at": "2027-01-02T11:00:05.903264+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -143,17 +143,6 @@
       "count": 2,
       "notes": [
         {
-          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
-          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798873553,
-              "link": "https://www.jpost.com/middle-east/article-920092"
-            }
-          ]
-        },
-        {
           "en": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
           "he": "Fire breaks out in US Embassy in Riyadh following Iranian strike - report",
           "refs": [
@@ -161,6 +150,17 @@
               "src": "Jerusalem Post",
               "ts": 1798880868,
               "link": "https://www.jpost.com/middle-east/article-920103"
+            }
+          ]
+        },
+        {
+          "en": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "he": "Iran's ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes - Iranian media",
+          "refs": [
+            {
+              "src": "Jerusalem Post",
+              "ts": 1798873553,
+              "link": "https://www.jpost.com/middle-east/article-920092"
             }
           ]
         }
@@ -262,7 +262,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T10:00:05.894160+00:00",
+    "since": "2027-01-02T10:30:05.521371+00:00",
     "items": []
   }
 }
