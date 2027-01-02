@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T14:30:05.716407+00:00",
+  "generated_at": "2027-01-02T15:00:05.788665+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -8,6 +8,14 @@
     "fcdo": true
   },
   "articles": [
+    {
+      "ts": 1798900518,
+      "src": "Al Jazeera",
+      "text": "Iraq’s US embassy targeted in Iranian drone attacks",
+      "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss",
+      "topic": "civil",
+      "kind": "reported"
+    },
     {
       "ts": 1798899138,
       "src": "New York Post",
@@ -124,16 +132,16 @@
   "briefs": {
     "0.5": {
       "mode": "generated",
-      "count": 2,
+      "count": 1,
       "notes": [
         {
-          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
-          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
+          "en": "Iraq’s US embassy targeted in Iranian drone attacks",
+          "he": "Iraq’s US embassy targeted in Iranian drone attacks",
           "refs": [
             {
               "src": "Al Jazeera",
-              "ts": 1798898591,
-              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
+              "ts": 1798900518,
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
             }
           ]
         }
@@ -146,8 +154,19 @@
     },
     "2": {
       "mode": "generated",
-      "count": 3,
+      "count": 4,
       "notes": [
+        {
+          "en": "Iraq’s US embassy targeted in Iranian drone attacks",
+          "he": "Iraq’s US embassy targeted in Iranian drone attacks",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798900518,
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
+            }
+          ]
+        },
         {
           "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
           "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
@@ -156,17 +175,6 @@
               "src": "Jerusalem Post",
               "ts": 1798894987,
               "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
-            }
-          ]
-        },
-        {
-          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
-          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
-          "refs": [
-            {
-              "src": "Al Jazeera",
-              "ts": 1798898591,
-              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
             }
           ]
         }
@@ -179,8 +187,19 @@
     },
     "6": {
       "mode": "generated",
-      "count": 4,
+      "count": 5,
       "notes": [
+        {
+          "en": "Iraq’s US embassy targeted in Iranian drone attacks",
+          "he": "Iraq’s US embassy targeted in Iranian drone attacks",
+          "refs": [
+            {
+              "src": "Al Jazeera",
+              "ts": 1798900518,
+              "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss"
+            }
+          ]
+        },
         {
           "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
           "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
@@ -189,17 +208,6 @@
               "src": "Jerusalem Post",
               "ts": 1798894987,
               "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
-            }
-          ]
-        },
-        {
-          "en": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
-          "he": "US embassies in Saudi Arabia, Qatar, Iraq targeted in Iranian attacks",
-          "refs": [
-            {
-              "src": "Al Jazeera",
-              "ts": 1798898591,
-              "link": "https://www.aljazeera.com/news/2027/1/2/us-embassies-in-saudi-arabia-qatar-iraq-targeted-in-iranian-attacks?traffic_source=rss"
             }
           ]
         }
@@ -212,7 +220,7 @@
     },
     "24": {
       "mode": "generated",
-      "count": 10,
+      "count": 11,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -256,7 +264,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 14,
+      "count": 15,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -301,7 +309,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T14:00:05.813920+00:00",
+    "since": "2027-01-02T14:30:05.716407+00:00",
     "items": []
   }
 }
