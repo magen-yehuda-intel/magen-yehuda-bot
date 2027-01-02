@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T12:30:05.735136+00:00",
+  "generated_at": "2027-01-02T13:00:05.954610+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -95,14 +95,6 @@
       "link": "https://www.jpost.com/opinion/article-919997",
       "topic": "diplomacy",
       "kind": "reported"
-    },
-    {
-      "ts": 1798721656,
-      "src": "Jerusalem Post",
-      "text": "Liberman: Israel won't be surprised by Iran, but no change to home front yet",
-      "link": "https://www.jpost.com/israel-news/defense-news/article-919960",
-      "topic": "policy",
-      "kind": "reported"
     }
   ],
   "briefs": {
@@ -175,13 +167,13 @@
           ]
         },
         {
-          "en": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
-          "he": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
           "refs": [
             {
-              "src": "Jerusalem Post",
-              "ts": 1798825342,
-              "link": "https://www.jpost.com/israel-news/article-920059"
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
             }
           ]
         },
@@ -205,7 +197,7 @@
     },
     "48": {
       "mode": "generated",
-      "count": 12,
+      "count": 11,
       "notes": [
         {
           "en": "The UK temporarily withdrew its embassy staff from Iran. The embassy continues to operate remotely.",
@@ -219,6 +211,17 @@
           ]
         },
         {
+          "en": "Axios reports that Trump and Eisenkot spoke ahead of a U.S. meeting on Iran.",
+          "he": "לפי אקסיוס, טראמפ ואיזנקוט שוחחו לקראת דיון אמריקאי על איראן.",
+          "refs": [
+            {
+              "src": "Axios",
+              "ts": 1798836709,
+              "link": "https://www.axios.com/2027/01/01/scoop-eisenkot-call-iran-strikes"
+            }
+          ]
+        },
+        {
           "en": "Al Jazeera reports that Iran plans to host foreign ministers from five countries for regional security talks.",
           "he": "לפי אל ג׳זירה, איראן מתכננת לארח שרי חוץ מחמש מדינות לשיחות על ביטחון אזורי.",
           "refs": [
@@ -226,17 +229,6 @@
               "src": "Al Jazeera",
               "ts": 1798790839,
               "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss"
-            }
-          ]
-        },
-        {
-          "en": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
-          "he": "Eisenkot, Trump held New Year’s Eve call to discuss potential strikes on Iran - report",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798825342,
-              "link": "https://www.jpost.com/israel-news/article-920059"
             }
           ]
         }
@@ -250,7 +242,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T12:00:05.245835+00:00",
+    "since": "2027-01-02T12:30:05.735136+00:00",
     "items": []
   }
 }
