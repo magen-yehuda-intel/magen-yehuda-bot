@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T13:30:06.417906+00:00",
+  "generated_at": "2027-01-02T14:00:05.813920+00:00",
   "inputs": {
     "magen": true,
     "axios": true,
@@ -107,24 +107,12 @@
   ],
   "briefs": {
     "0.5": {
-      "mode": "generated",
-      "count": 1,
-      "notes": [
-        {
-          "en": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "he": "Hagari: No immediate chemical threat from Iran, schools to close nationwide Sunday",
-          "refs": [
-            {
-              "src": "Jerusalem Post",
-              "ts": 1798894987,
-              "link": "https://www.jpost.com/israel-news/defense-news/article-920112"
-            }
-          ]
-        }
-      ],
+      "mode": "empty",
+      "count": 0,
+      "notes": [],
       "takeaway": {
-        "en": "Diplomatic contacts are being reported. Contact does not mean an agreement was reached.",
-        "he": "יש דיווחים על מגעים דיפלומטיים. עצם המגעים אינו מעיד שהושג הסכם."
+        "en": "See the linked reports for the latest public information in this window.",
+        "he": "המידע הציבורי העדכני בחלון הזמן הזה מופיע בדיווחים שבקישורים."
       },
       "window": "30 min"
     },
@@ -274,7 +262,7 @@
   },
   "changes": {
     "status": "unchanged",
-    "since": "2027-01-02T13:00:05.954610+00:00",
+    "since": "2027-01-02T13:30:06.417906+00:00",
     "items": []
   }
 }
