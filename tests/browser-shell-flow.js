@@ -394,6 +394,11 @@ const CLEAN = {small:[], outside:[], hits:[], overflow:0, tinyText:[], cutSelect
       const flip = label => p.locator('.overlay-switch', {hasText:label});
       await flip('Wind').click(); await flip('Satellites').click();
       assert.deepEqual(await p.evaluate(() => globe3dView(false).layers), ['satellites', 'wind']); assert.equal(await flip('Wind').getAttribute('aria-pressed'), 'true');
+      await flip('Clouds').click();
+      assert.deepEqual(await p.evaluate(() => globe3dView(false).layerOptions), {'weather-satellite':{product:'clouds', infrared:'soft'}}, 'global cloud images, not North America');
+      await p.waitForFunction(() => window._lastGlobeCommand.view.layerOptions && window._lastGlobeAck?.id === window._lastGlobeCommand.id, null, {timeout:20000});
+      assert.equal(await p.evaluate(() => window._lastGlobeAck.ok), true, 'the globe accepted the cloud layer');
+      await flip('Clouds').click(); assert.equal(await p.evaluate(() => globe3dView(false).layerOptions), undefined);
       await flip('Headlines').click(); assert.equal(await p.locator('#headline').isVisible(), false);
       await p.keyboard.press('Escape'); assert.equal(await p.locator('#overlay-tray').isVisible(), false);
       const tall = (await p.locator('#map-stage').boundingBox()).height;
